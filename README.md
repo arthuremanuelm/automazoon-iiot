@@ -101,3 +101,21 @@ Runtimes, modelos de IA, bancos de dados, logs, APKs e credenciais não são ver
 
 Repositório mantido por **Arthur Emanuel Martins**. Projeto desenvolvido em contexto educacional no SENAI/SC, com participação da equipe de alunos e orientação docente. Os créditos detalhados serão registrados conforme validação da equipe.
 
+## Interface do aplicativo
+
+### Monitoramento
+
+![Tela de monitoramento](screenshots/app-monitor.png)
+
+### Sinótico da bancada
+
+![Sinótico da bancada](screenshots/app-sinotico.png)
+
+### Controle da bancada
+
+![Controle da bancada](screenshots/app-controle.png)
+
+### Assistente de IA
+
+![Assistente de IA](screenshots/app-ia.png)
+
