@@ -1,0 +1,3775 @@
+[
+  {
+    "id": "02b48377da6e048b",
+    "type": "tab",
+    "label": "Treino — Temperatura.",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "8884062570b02941",
+    "type": "tab",
+    "label": "Treino MQTT - corrigido",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "6a87a357c77e685e",
+    "type": "tab",
+    "label": "Simulação OPC UA",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "a1f0000000000001",
+    "type": "tab",
+    "label": "IA - teste",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "b2f0000000000001",
+    "type": "tab",
+    "label": "API IA para Grafana",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "0a2e0c88e6fc53f5",
+    "type": "tab",
+    "label": "CLP S7-1200 — Temperatura real",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "736a276a79b530de",
+    "type": "tab",
+    "label": "API Automazoon Mobile",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "mobile-v2-tab",
+    "type": "tab",
+    "label": "DEMONSTRAÇÃO — somente simulação local",
+    "disabled": false,
+    "info": "Roteiro sem atuação física. Editor restrito ao loopback. Iniciar manualmente ou por IA com PIN no servidor. Interromper pelo inject vermelho."
+  },
+  {
+    "id": "a1f50c328a2e0001",
+    "type": "tab",
+    "label": "Sensores Automazoon",
+    "disabled": false,
+    "info": "Leitura dos sensores LT3023, DP2200, PN2594 e LMT100 pelo CLP S7-1200. O PN2594 e o LMT100 permanecem em valor bruto ate a calibracao.",
+    "env": []
+  },
+  {
+    "id": "mobile-v3-tab",
+    "type": "tab",
+    "label": "API Automazoon Mobile v3",
+    "disabled": false,
+    "info": "Complemento somente leitura para o aplicativo Mobile v3. Recebe os tópicos dos sensores, fornece o estado consolidado e gera relatório semanal. Não contém comandos físicos.",
+    "env": []
+  },
+  {
+    "id": "a9d10b45e9d00100",
+    "type": "tab",
+    "label": "SIMULAÇÃO — Válvula virtual",
+    "disabled": false,
+    "info": "Somente estado virtual em memória. Nenhuma conexão com CLP, S7 ou saída física."
+  },
+  {
+    "id": "c100000000000001",
+    "type": "tab",
+    "label": "CONTROLE REAL — Válvula M1000.0",
+    "disabled": false,
+    "info": "Preparado para escrever somente o pedido Cmd_Valvula_App em M1000.0. O controle inicia bloqueado e deve ser habilitado manualmente após conferência online no TIA Portal."
+  },
+  {
+    "id": "b100000000000001",
+    "type": "tab",
+    "label": "CONTROLE REAL — Bomba M1000.1",
+    "disabled": false,
+    "info": "Preparado para escrever somente o pedido Cmd_Bomba_App em M1000.1. Inicia bloqueado."
+  },
+  {
+    "id": "26accc5986a1b9e3",
+    "type": "influxdb",
+    "hostname": "127.0.0.1",
+    "port": "8086",
+    "protocol": "http",
+    "database": "database",
+    "name": "",
+    "usetls": false,
+    "tls": "",
+    "influxdbVersion": "2.0",
+    "url": "http://localhost:8086",
+    "timeout": "10",
+    "rejectUnauthorized": true
+  },
+  {
+    "id": "0de2c4f30a0aba6b",
+    "type": "mqtt-broker",
+    "d": true,
+    "name": "",
+    "broker": "127.0.0.1",
+    "port": 1883,
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": 4,
+    "keepalive": 60,
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "1",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "60a8c8d788855e44",
+    "type": "mqtt-broker",
+    "name": "Mosquitto local - corrigido",
+    "broker": "127.0.0.1",
+    "port": 1883,
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": 4,
+    "keepalive": 60,
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "1",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "52b834370f3fb3a6",
+    "type": "OpcUa-Endpoint",
+    "name": "",
+    "endpoint": "opc.tcp://localhost:53880/UA/AutomazoonTreino",
+    "secpol": "None",
+    "secmode": "None",
+    "none": true,
+    "login": false,
+    "usercert": false,
+    "usercertificate": "",
+    "userprivatekey": ""
+  },
+  {
+    "id": "4aa2d21dc6bdc035",
+    "type": "s7 endpoint",
+    "transport": "iso-on-tcp",
+    "address": "192.168.0.10",
+    "port": "102",
+    "rack": "0",
+    "slot": "1",
+    "localtsaphi": "01",
+    "localtsaplo": "00",
+    "remotetsaphi": "01",
+    "remotetsaplo": "00",
+    "connmode": "rack-slot",
+    "adapter": "",
+    "busaddr": 2,
+    "cycletime": "5000",
+    "timeout": 2000,
+    "name": "CLP S7-1200 SENAI",
+    "vartable": [
+      {
+        "addr": "IW72",
+        "name": "Temperatura_C"
+      },
+      {
+        "addr": "MDI60",
+        "name": "Nivel_Raw"
+      },
+      {
+        "addr": "IW77",
+        "name": "Pressão"
+      }
+    ]
+  },
+  {
+    "id": "0cff6f9dd5c979b2",
+    "type": "ui_base",
+    "theme": {
+      "name": "theme-light",
+      "lightTheme": {
+        "default": "#0094CE",
+        "baseColor": "#0094CE",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+        "edited": false
+      },
+      "darkTheme": {
+        "default": "#097479",
+        "baseColor": "#097479",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+        "edited": false
+      },
+      "customTheme": {
+        "name": "Untitled Theme 1",
+        "default": "#4B7930",
+        "baseColor": "#4B7930",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+      },
+      "themeState": {
+        "base-color": {
+          "default": "#0094CE",
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-titlebar-backgroundColor": {
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-backgroundColor": {
+          "value": "#fafafa",
+          "edited": false
+        },
+        "page-sidebar-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-textColor": {
+          "value": "#1bbfff",
+          "edited": false
+        },
+        "group-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "widget-textColor": {
+          "value": "#111111",
+          "edited": false
+        },
+        "widget-backgroundColor": {
+          "value": "#0094ce",
+          "edited": false
+        },
+        "widget-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "base-font": {
+          "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+        }
+      },
+      "angularTheme": {
+        "primary": "indigo",
+        "accents": "blue",
+        "warn": "red",
+        "background": "grey",
+        "palette": "light"
+      }
+    },
+    "site": {
+      "name": "Node-RED Dashboard",
+      "hideToolbar": "false",
+      "allowSwipe": "false",
+      "lockMenu": "false",
+      "allowTempTheme": "true",
+      "dateFormat": "DD/MM/YYYY",
+      "sizes": {
+        "sx": 48,
+        "sy": 48,
+        "gx": 6,
+        "gy": 6,
+        "cx": 6,
+        "cy": 6,
+        "px": 0,
+        "py": 0
+      }
+    }
+  },
+  {
+    "id": "6e0ba4833b2df3c7",
+    "type": "ui_tab",
+    "name": "Tab 1",
+    "icon": "dashboard",
+    "order": 1
+  },
+  {
+    "id": "0fcdb8ae3220719e",
+    "type": "ui_group",
+    "name": "Group 1",
+    "tab": "6e0ba4833b2df3c7",
+    "order": 1,
+    "disp": true,
+    "width": 6
+  },
+  {
+    "id": "a1f50c328a2e0100",
+    "type": "s7 endpoint",
+    "transport": "iso-on-tcp",
+    "address": "192.168.0.10",
+    "port": "102",
+    "rack": "0",
+    "slot": "1",
+    "localtsaphi": "01",
+    "localtsaplo": "00",
+    "remotetsaphi": "01",
+    "remotetsaplo": "00",
+    "connmode": "rack-slot",
+    "adapter": "",
+    "busaddr": "2",
+    "cycletime": "1000",
+    "timeout": "2000",
+    "name": "CLP S7-1200 SENAI — sensores completos",
+    "vartable": [
+      {
+        "addr": "MDI60",
+        "name": "Nivel_LT3023"
+      },
+      {
+        "addr": "IW72",
+        "name": "Temperatura_LT3023"
+      },
+      {
+        "addr": "IW77",
+        "name": "Pressao_Externa_DP2200"
+      },
+      {
+        "addr": "IW82",
+        "name": "Pressao_PN2594"
+      },
+      {
+        "addr": "IW68",
+        "name": "Nivel_LMT100"
+      }
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0200",
+    "type": "mqtt-broker",
+    "name": "Mosquitto local — sensores",
+    "broker": "127.0.0.1",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {}
+  },
+  {
+    "id": "c100000000000020",
+    "type": "s7 endpoint",
+    "transport": "iso-on-tcp",
+    "address": "192.168.0.10",
+    "port": "102",
+    "rack": "0",
+    "slot": "1",
+    "localtsaphi": "01",
+    "localtsaplo": "00",
+    "remotetsaphi": "01",
+    "remotetsaplo": "00",
+    "connmode": "rack-slot",
+    "adapter": "",
+    "busaddr": 2,
+    "cycletime": "1000",
+    "timeout": "2000",
+    "name": "CLP S7-1200 — controle M1000.0",
+    "vartable": [
+      {
+        "addr": "M1000.0",
+        "name": "Cmd_Valvula_App"
+      }
+    ]
+  },
+  {
+    "id": "b100000000000020",
+    "type": "s7 endpoint",
+    "transport": "iso-on-tcp",
+    "address": "192.168.0.10",
+    "port": "102",
+    "rack": "0",
+    "slot": "1",
+    "localtsaphi": "01",
+    "localtsaplo": "00",
+    "remotetsaphi": "01",
+    "remotetsaplo": "00",
+    "connmode": "rack-slot",
+    "adapter": "",
+    "busaddr": 2,
+    "cycletime": "1000",
+    "timeout": "2000",
+    "name": "CLP S7-1200 — controle M1000.1",
+    "vartable": [
+      {
+        "addr": "M1000.1",
+        "name": "Cmd_Bomba_App"
+      }
+    ]
+  },
+  {
+    "id": "def178743124cc61",
+    "type": "inject",
+    "z": "02b48377da6e048b",
+    "name": "Temperatura 70 °C",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "70",
+    "payloadType": "num",
+    "x": 190,
+    "y": 240,
+    "wires": [
+      [
+        "a3ab8364632359d6",
+        "9df58ba27ab44202"
+      ]
+    ]
+  },
+  {
+    "id": "7e45b462523c6871",
+    "type": "inject",
+    "z": "02b48377da6e048b",
+    "name": "Temperatura 90 °C",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "90",
+    "payloadType": "num",
+    "x": 190,
+    "y": 280,
+    "wires": [
+      [
+        "a3ab8364632359d6",
+        "9df58ba27ab44202"
+      ]
+    ]
+  },
+  {
+    "id": "a3ab8364632359d6",
+    "type": "switch",
+    "z": "02b48377da6e048b",
+    "name": "switch",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "lt",
+        "v": "80",
+        "vt": "num"
+      },
+      {
+        "t": "gte",
+        "v": "80",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2,
+    "x": 530,
+    "y": 240,
+    "wires": [
+      [
+        "b405cf7a31970de7",
+        "eee20c6bf4eb91cc"
+      ],
+      [
+        "c8fc5ea9d7ddec22",
+        "eee20c6bf4eb91cc"
+      ]
+    ]
+  },
+  {
+    "id": "b405cf7a31970de7",
+    "type": "debug",
+    "z": "02b48377da6e048b",
+    "name": "Normal",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 840,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "c8fc5ea9d7ddec22",
+    "type": "debug",
+    "z": "02b48377da6e048b",
+    "name": "Alarme",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 840,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "9df58ba27ab44202",
+    "type": "function",
+    "z": "02b48377da6e048b",
+    "name": "Preparar leitura",
+    "func": "const temperatura = Number(msg.payload);\n\nif (!Number.isFinite(temperatura)) {\n    return null;\n}\n\nmsg.payload = { valor: temperatura };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 680,
+    "y": 340,
+    "wires": [
+      [
+        "3da10e61cbf3ee9f",
+        "26ed8dafa962d54e",
+        "03600250131f73b8"
+      ]
+    ]
+  },
+  {
+    "id": "3da10e61cbf3ee9f",
+    "type": "debug",
+    "z": "02b48377da6e048b",
+    "name": "debug 1",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 900,
+    "y": 440,
+    "wires": []
+  },
+  {
+    "id": "26ed8dafa962d54e",
+    "type": "influxdb out",
+    "z": "02b48377da6e048b",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "",
+    "measurement": "temperatura_simulada",
+    "precision": "",
+    "retentionPolicy": "",
+    "database": "database",
+    "precisionV18FluxV20": "ms",
+    "retentionPolicyV18Flux": "",
+    "org": "automacao",
+    "bucket": "automazoon_teste",
+    "x": 1030,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "8c4369532fd5a904",
+    "type": "function",
+    "z": "02b48377da6e048b",
+    "name": "Preparar alerta",
+    "func": "const temperatura = Number(msg.payload);\n\nmsg.topic = \"Alerta de temperatura - Automazoon\";\nmsg.payload = `Temperatura simulada: ${temperatura} °C. Limite de alarme: 80 °C.`;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 860,
+    "y": 140,
+    "wires": [
+      [
+        "4dd8738b942d6dbc",
+        "ed75c9218cb2d339"
+      ]
+    ]
+  },
+  {
+    "id": "4dd8738b942d6dbc",
+    "type": "debug",
+    "z": "02b48377da6e048b",
+    "name": "Alerta preparado",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1070,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "ed75c9218cb2d339",
+    "type": "e-mail",
+    "z": "02b48377da6e048b",
+    "server": "smtp.gmail.com",
+    "port": "465",
+    "authtype": "BASIC",
+    "saslformat": true,
+    "token": "oauth2Response.access_token",
+    "secure": true,
+    "tls": true,
+    "name": "usuario@example.com",
+    "dname": "",
+    "x": 1110,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "9517be33f7dbee5d",
+    "type": "mqtt in",
+    "z": "02b48377da6e048b",
+    "name": "",
+    "topic": "automazoon/teste/temperatura",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 400,
+    "wires": [
+      [
+        "2dfc306476ea4a60"
+      ]
+    ]
+  },
+  {
+    "id": "2dfc306476ea4a60",
+    "type": "function",
+    "z": "02b48377da6e048b",
+    "name": "Converter MQTT",
+    "func": "const valor = Number(msg.payload);\n\nif (!Number.isFinite(valor)) {\n    node.warn(\"Temperatura inválida recebida pelo MQTT\");\n    return null;\n}\n\nmsg.payload = valor;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 440,
+    "wires": [
+      [
+        "a3ab8364632359d6",
+        "9df58ba27ab44202"
+      ]
+    ]
+  },
+  {
+    "id": "b39a030a174e9ffa",
+    "type": "mqtt in",
+    "z": "02b48377da6e048b",
+    "name": "CLP — temperatura",
+    "topic": "automazoon/clp/temperatura",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 210,
+    "y": 500,
+    "wires": [
+      [
+        "2dfc306476ea4a60"
+      ]
+    ]
+  },
+  {
+    "id": "eee20c6bf4eb91cc",
+    "type": "function",
+    "z": "02b48377da6e048b",
+    "name": "Disparo único de alarme",
+    "func": "const temperatura = Number(msg.payload);\nif (!Number.isFinite(temperatura)) return null;\n\nconst estavaEmAlarme = context.get(\"emAlarme\") === true;\n\nif (temperatura < 80) {\n    context.set(\"emAlarme\", false);\n    return null;\n}\n\nif (estavaEmAlarme) return null;\n\ncontext.set(\"emAlarme\", true);\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 650,
+    "y": 80,
+    "wires": [
+      [
+        "8c4369532fd5a904"
+      ]
+    ]
+  },
+  {
+    "id": "03600250131f73b8",
+    "type": "ui_gauge",
+    "z": "02b48377da6e048b",
+    "name": "",
+    "group": "0fcdb8ae3220719e",
+    "order": 0,
+    "width": 0,
+    "height": 0,
+    "gtype": "gage",
+    "title": "gauge",
+    "label": "units",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 10,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 770,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "ee47c25fa69a9498",
+    "type": "inject",
+    "z": "8884062570b02941",
+    "name": "70",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "70",
+    "payloadType": "str",
+    "x": 190,
+    "y": 140,
+    "wires": [
+      [
+        "0ee83687990bda08"
+      ]
+    ]
+  },
+  {
+    "id": "2ed4760d04dc9e77",
+    "type": "inject",
+    "z": "8884062570b02941",
+    "name": "90",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "90",
+    "payloadType": "num",
+    "x": 190,
+    "y": 220,
+    "wires": [
+      [
+        "0ee83687990bda08"
+      ]
+    ]
+  },
+  {
+    "id": "0ee83687990bda08",
+    "type": "mqtt out",
+    "z": "8884062570b02941",
+    "name": "",
+    "topic": "automazoon/teste/temperatura",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "60a8c8d788855e44",
+    "x": 410,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "5d577604061e466b",
+    "type": "mqtt in",
+    "z": "8884062570b02941",
+    "name": "",
+    "topic": "automazoon/teste/temperatura",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 250,
+    "y": 360,
+    "wires": [
+      [
+        "0b764144c2344abb",
+        "860906fc70c17f3c"
+      ]
+    ]
+  },
+  {
+    "id": "0b764144c2344abb",
+    "type": "debug",
+    "z": "8884062570b02941",
+    "name": "debug 2",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 500,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "860906fc70c17f3c",
+    "type": "function",
+    "z": "8884062570b02941",
+    "name": "Guardar leitura para IA",
+    "func": "const temperatura = Number(msg.payload);\n\nif (!Number.isFinite(temperatura)) {\n    node.status({\n        fill: \"red\",\n        shape: \"ring\",\n        text: \"valor inválido\"\n    });\n    return null;\n}\n\nglobal.set(\"iiotTemperatura\", temperatura);\nglobal.set(\"iiotMomento\", Date.now());\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: `${temperatura} °C`\n});\n\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 560,
+    "y": 420,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b6696f767fabd10f",
+    "type": "OpcUa-Server",
+    "z": "6a87a357c77e685e",
+    "port": "53880",
+    "name": "",
+    "endpoint": "UA/AutomazoonTreino",
+    "usersFile": "users.json",
+    "nodesetDir": "",
+    "autoAcceptUnknownCertificate": true,
+    "registerToDiscovery": false,
+    "constructDefaultAddressSpace": true,
+    "allowAnonymous": true,
+    "endpointNone": true,
+    "endpointSign": true,
+    "endpointSignEncrypt": true,
+    "endpointBasic128Rsa15": true,
+    "endpointBasic256": true,
+    "endpointBasic256Sha256": true,
+    "maxNodesPerBrowse": 0,
+    "maxNodesPerHistoryReadData": 0,
+    "maxNodesPerHistoryReadEvents": 0,
+    "maxNodesPerHistoryUpdateData": 0,
+    "maxNodesPerRead": 0,
+    "maxNodesPerWrite": 0,
+    "maxNodesPerMethodCall": 0,
+    "maxNodesPerRegisterNodes": 0,
+    "maxNodesPerNodeManagement": 0,
+    "maxMonitoredItemsPerCall": 0,
+    "maxNodesPerHistoryUpdateEvents": 0,
+    "maxNodesPerTranslateBrowsePathsToNodeIds": 0,
+    "maxConnectionsPerEndpoint": 20,
+    "maxMessageSize": 4096,
+    "maxBufferSize": 4096,
+    "maxSessions": 20,
+    "x": 680,
+    "y": 280,
+    "wires": [
+      [
+        "bd449b3cdbfe89bd"
+      ]
+    ]
+  },
+  {
+    "id": "de49153474714d15",
+    "type": "OpcUa-Client",
+    "z": "6a87a357c77e685e",
+    "endpoint": "52b834370f3fb3a6",
+    "action": "subscribe",
+    "deadbandtype": "a",
+    "deadbandvalue": 1,
+    "time": "1",
+    "timeUnit": "s",
+    "certificate": "n",
+    "localfile": "",
+    "localkeyfile": "",
+    "securitymode": "None",
+    "securitypolicy": "None",
+    "useTransport": false,
+    "maxChunkCount": 1,
+    "maxMessageSize": 8192,
+    "receiveBufferSize": 8192,
+    "sendBufferSize": 8192,
+    "setstatusandtime": false,
+    "keepsessionalive": false,
+    "name": "Assinar Temperatura",
+    "applicationName": "NodeOPCUAClient",
+    "applicationUri": "",
+    "x": 700,
+    "y": 380,
+    "wires": [
+      [
+        "a2548f898d9943a6",
+        "c2637d7cf8fb42b1"
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "id": "a556f3c0ff669c66",
+    "type": "inject",
+    "z": "6a87a357c77e685e",
+    "name": "Criar variável Temperatura",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "10",
+    "topic": "ns=4;s=Temperatura;datatype=Double",
+    "payload": "{\"opcuaCommand\":\"addVariable\"}",
+    "payloadType": "json",
+    "x": 240,
+    "y": 280,
+    "wires": [
+      [
+        "b6696f767fabd10f"
+      ]
+    ]
+  },
+  {
+    "id": "fe5170f4c620d70f",
+    "type": "inject",
+    "z": "6a87a357c77e685e",
+    "name": "Assinar variável Temperatura",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "15",
+    "topic": "ns=4;s=Temperatura;datatype=Double",
+    "payload": "1000",
+    "payloadType": "num",
+    "x": 240,
+    "y": 380,
+    "wires": [
+      [
+        "de49153474714d15"
+      ]
+    ]
+  },
+  {
+    "id": "bd449b3cdbfe89bd",
+    "type": "debug",
+    "z": "6a87a357c77e685e",
+    "name": "debug 3",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 880,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "a2548f898d9943a6",
+    "type": "debug",
+    "z": "6a87a357c77e685e",
+    "name": "debug 4",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 880,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "51096fdecf7eb7bb",
+    "type": "inject",
+    "z": "6a87a357c77e685e",
+    "name": "Temperatura OPC 74",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{   \"messageType\": \"Variable\",   \"variableName\": \"Temperatura\",   \"datatype\": \"Double\",   \"namespace\": 4,   \"variableValue\": 74 }",
+    "payloadType": "json",
+    "x": 220,
+    "y": 180,
+    "wires": [
+      [
+        "b6696f767fabd10f"
+      ]
+    ]
+  },
+  {
+    "id": "c2637d7cf8fb42b1",
+    "type": "function",
+    "z": "6a87a357c77e685e",
+    "name": "OPC UA para MQTT",
+    "func": "if (msg.topic !== \"ns=4;s=Temperatura;datatype=Double\") {\n    return null;\n}\n\nconst temperatura = Number(msg.payload);\n\nif (!Number.isFinite(temperatura)) {\n    return null;\n}\n\n// Tópico exclusivo da simulação\nmsg.topic = \"automazoon/simulacao/temperatura\";\nmsg.payload = temperatura;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1060,
+    "y": 420,
+    "wires": [
+      [
+        "e32dd780e5259a30"
+      ]
+    ]
+  },
+  {
+    "id": "e32dd780e5259a30",
+    "type": "mqtt out",
+    "z": "6a87a357c77e685e",
+    "name": "",
+    "topic": "",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "60a8c8d788855e44",
+    "x": 1290,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "96033b36e6dca4b9",
+    "type": "inject",
+    "z": "6a87a357c77e685e",
+    "name": "Simular temperatura",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 220,
+    "y": 80,
+    "wires": [
+      [
+        "3667b534fb7666f9"
+      ]
+    ]
+  },
+  {
+    "id": "3667b534fb7666f9",
+    "type": "function",
+    "z": "6a87a357c77e685e",
+    "d": true,
+    "name": "Gerar temperatura",
+    "func": "let temperatura = Number(context.get(\"temperatura\"));\n\nif (!Number.isFinite(temperatura)) {\n    temperatura = 70;\n}\n\nlet maquinaLigada = global.get(\"maquinaLigada\");\n\nif (typeof maquinaLigada !== \"boolean\") {\n    maquinaLigada = true;\n    global.set(\"maquinaLigada\", true);\n}\n\nconst temperaturaAmbiente = 25;\n\nif (maquinaLigada) {\n    temperatura =\n        temperatura >= 78\n            ? 70\n            : temperatura + 1;\n\n    node.status({\n        fill: \"green\",\n        shape: \"dot\",\n        text: `Ligada — ${temperatura} °C`\n    });\n} else if (temperatura > temperaturaAmbiente) {\n    temperatura = Math.max(\n        temperaturaAmbiente,\n        temperatura - 1\n    );\n\n    node.status({\n        fill: \"blue\",\n        shape: \"dot\",\n        text: `Resfriando — ${temperatura} °C`\n    });\n} else {\n    temperatura = temperaturaAmbiente;\n\n    node.status({\n        fill: \"grey\",\n        shape: \"ring\",\n        text: `Parada — ${temperatura} °C`\n    });\n}\n\ncontext.set(\"temperatura\", temperatura);\n\nmsg.payload = {\n    messageType: \"Variable\",\n    variableName: \"Temperatura\",\n    datatype: \"Double\",\n    namespace: 4,\n    variableValue: temperatura\n};\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 80,
+    "wires": [
+      [
+        "b6696f767fabd10f"
+      ]
+    ]
+  },
+  {
+    "id": "7b3dc7ee4b2f1400",
+    "type": "mqtt in",
+    "z": "6a87a357c77e685e",
+    "name": "Receber parada autorizada da IA",
+    "topic": "automazoon/teste/comando/parada",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 410,
+    "y": 540,
+    "wires": [
+      [
+        "4f4c5e5886b226e6"
+      ]
+    ]
+  },
+  {
+    "id": "4f4c5e5886b226e6",
+    "type": "function",
+    "z": "6a87a357c77e685e",
+    "name": "Aplicar parada controlada",
+    "func": "const valorRecebido = msg.payload;\n\nconst parar =\n    valorRecebido === true ||\n    valorRecebido === 1 ||\n    String(valorRecebido).trim().toLowerCase() === \"true\" ||\n    String(valorRecebido).trim().toLowerCase() === \"parar\";\n\nif (!parar) {\n    node.status({\n        fill: \"yellow\",\n        shape: \"ring\",\n        text: \"comando ignorado\"\n    });\n\n    return null;\n}\n\nglobal.set(\"maquinaLigada\", false);\nglobal.set(\"estadoMaquina\", \"Resfriando\");\nglobal.set(\"momentoParada\", Date.now());\n\nnode.status({\n    fill: \"blue\",\n    shape: \"dot\",\n    text: \"Parada aplicada — resfriando\"\n});\n\nmsg.payload = {\n    comando: \"parada_controlada\",\n    executado: true,\n    estado: \"Resfriando\",\n    recebidoEm: new Date().toISOString()\n};\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 790,
+    "y": 540,
+    "wires": [
+      [
+        "5fbd5ef1d0dd6ce8"
+      ]
+    ]
+  },
+  {
+    "id": "5fbd5ef1d0dd6ce8",
+    "type": "debug",
+    "z": "6a87a357c77e685e",
+    "name": "debug 5",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1020,
+    "y": 600,
+    "wires": []
+  },
+  {
+    "id": "ff8ccb5024a1c0e1",
+    "type": "inject",
+    "z": "6a87a357c77e685e",
+    "name": "\tRearmar máquina simulada",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "true",
+    "payloadType": "bool",
+    "x": 420,
+    "y": 660,
+    "wires": [
+      [
+        "61d0d390a83a3497"
+      ]
+    ]
+  },
+  {
+    "id": "61d0d390a83a3497",
+    "type": "function",
+    "z": "6a87a357c77e685e",
+    "name": "Aplicar rearme manual",
+    "func": "global.set(\"maquinaLigada\", true);\nglobal.set(\"estadoMaquina\", \"Ligada\");\nglobal.set(\"momentoRearme\", Date.now());\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: \"Máquina ligada manualmente\"\n});\n\nmsg.payload = {\n    comando: \"rearme_manual\",\n    executado: true,\n    estado: \"Ligada\",\n    executadoEm: new Date().toISOString()\n};\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 800,
+    "y": 660,
+    "wires": [
+      [
+        "5fbd5ef1d0dd6ce8"
+      ]
+    ]
+  },
+  {
+    "id": "a1f0000000000002",
+    "type": "inject",
+    "z": "a1f0000000000001",
+    "name": "Perguntar temperatura",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "Qual é a temperatura agora e qual é o estado?",
+    "payloadType": "str",
+    "x": 170,
+    "y": 140,
+    "wires": [
+      [
+        "a1f0000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "a1f0000000000003",
+    "type": "function",
+    "z": "a1f0000000000001",
+    "name": "Montar consulta",
+    "func": "const pergunta = String(msg.payload || \"\").trim();\nconst temperatura = Number(global.get(\"iiotTemperatura\"));\nconst momento = Number(global.get(\"iiotMomento\"));\n\nconst recente = Number.isFinite(temperatura) &&\n    Number.isFinite(momento) &&\n    Date.now() - momento >= 0 &&\n    Date.now() - momento < 30000;\n\nconst leitura = recente\n    ? `${temperatura} °C; estado: ${temperatura >= 80 ? \"Alarme\" : \"Normal\"}`\n    : \"sem leitura recente\";\n\nmsg.headers = {\n    \"Content-Type\": \"application/json; charset=utf-8\"\n};\n\nmsg.payload = {\n    model: \"qwen-local\",\n    stream: false,\n    max_tokens: 256,\n    messages: [\n        {\n            role: \"system\",\n            content: \"Você auxilia no projeto IIoT Automazoon. Responda em português, de forma breve e direta. A temperatura fornecida é simulada. O estado é Normal abaixo de 80 °C e Alarme a partir de 80 °C. Não invente valores e não envie comandos ao CLP.\"\n        },\n        {\n            role: \"user\",\n            content: `Pergunta: ${pergunta}\\nLeitura fornecida pelo Node-RED: ${leitura}`\n        }\n    ]\n};\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 140,
+    "wires": [
+      [
+        "a1f0000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "a1f0000000000004",
+    "type": "http request",
+    "z": "a1f0000000000001",
+    "name": "Consultar Qwen local",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:8130/v1/chat/completions",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 640,
+    "y": 140,
+    "wires": [
+      [
+        "a1f0000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "a1f0000000000005",
+    "type": "function",
+    "z": "a1f0000000000001",
+    "name": "Extrair resposta",
+    "func": "if (msg.statusCode !== 200) {\n    node.error(`IA respondeu HTTP ${msg.statusCode}`, msg);\n    return null;\n}\n\nconst resposta = msg.payload?.choices?.[0]?.message?.content;\n\nif (!resposta || !resposta.trim()) {\n    node.error(\"O Qwen não retornou uma resposta final.\", msg);\n    return null;\n}\n\nmsg.payload = resposta.trim();\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 880,
+    "y": 140,
+    "wires": [
+      [
+        "a1f0000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "a1f0000000000006",
+    "type": "debug",
+    "z": "a1f0000000000001",
+    "name": "Resposta da IA",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1100,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "b2f0000000000002",
+    "type": "http in",
+    "z": "b2f0000000000001",
+    "name": "Pergunta vinda do Grafana",
+    "url": "/api/ia/perguntar",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 160,
+    "wires": [
+      [
+        "b2f0000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "b2f0000000000003",
+    "type": "function",
+    "z": "b2f0000000000001",
+    "name": "Montar consulta da API",
+    "func": "const cors = {\n    \"Access-Control-Allow-Origin\": \"*\",\n    \"Access-Control-Allow-Methods\": \"POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type\",\n    \"Content-Type\": \"application/json; charset=utf-8\"\n};\n\nlet dados = msg.payload;\n\nif (typeof dados === \"string\") {\n    try {\n        dados = JSON.parse(dados);\n    } catch (erro) {\n        dados = { pergunta: dados };\n    }\n}\n\nconst pergunta = String(dados?.pergunta || \"\").trim();\n\nif (!pergunta) {\n    msg.statusCode = 400;\n    msg.headers = cors;\n    msg.payload = {\n        erro: \"Informe uma pergunta ou comando para a IA.\"\n    };\n\n    return [null, msg];\n}\n\nconst temperatura = Number(global.get(\"iiotTemperatura\"));\nconst momento = Number(global.get(\"iiotMomento\"));\n\nconst recente =\n    Number.isFinite(temperatura) &&\n    Number.isFinite(momento) &&\n    Date.now() - momento >= 0 &&\n    Date.now() - momento < 60000;\n\nconst estado = recente\n    ? (temperatura >= 80 ? \"Alarme\" : \"Normal\")\n    : null;\n\nconst leitura = recente\n    ? `${temperatura} °C; estado: ${estado}`\n    : \"sem leitura recente\";\n\nmsg.dadosConsulta = {\n    temperatura: recente ? temperatura : null,\n    estado: estado\n};\n\nmsg.perguntaOriginal = pergunta;\n\nmsg.headers = {\n    \"Content-Type\": \"application/json; charset=utf-8\"\n};\n\nmsg.payload = {\n    model: \"qwen-local\",\n    stream: false,\n    max_tokens: 320,\n    temperature: 0.1,\n    messages: [\n        {\n            role: \"system\",\n            content: `Você auxilia no projeto IIoT Automazoon.\n\nResponda SOMENTE com um objeto JSON válido, sem Markdown, comentários ou texto fora do JSON.\n\nFormato obrigatório:\n{\n  \"resposta\": \"texto curto em português\",\n  \"acao\": \"nenhuma\",\n  \"valor\": null\n}\n\nAções permitidas:\n- \"nenhuma\"\n- \"simular_temperatura\"\n- \"solicitar_parada_controlada\"\n- \"confirmar_parada_controlada\"\n\nRegras:\n1. Use \"simular_temperatura\" somente quando o usuário pedir explicitamente para simular, definir, colocar ou ajustar uma temperatura.\n2. Nesse caso, \"valor\" deve conter somente o número solicitado, sem unidade.\n3. Use \"solicitar_parada_controlada\" quando o usuário pedir explicitamente para parar a máquina ou realizar uma parada controlada.\n4. Solicitar uma parada não significa executá-la. Ela sempre exigirá uma segunda confirmação.\n5. Use \"confirmar_parada_controlada\" somente quando o usuário escrever explicitamente que deseja confirmar a parada.\n6. Para perguntas e consultas, use \"acao\": \"nenhuma\" e \"valor\": null.\n7. Parada de emergência não pode ser comandada pela IA. Informe que ela depende do circuito físico de segurança.\n8. Comandos para ligar, iniciar ou reiniciar máquinas não estão autorizados.\n9. Nunca crie uma ação apenas porque a temperatura está alta.\n10. Não invente leituras.\n11. A temperatura e a máquina utilizadas neste ambiente são simuladas.\n12. O estado é Normal abaixo de 80 °C e Alarme a partir de 80 °C.\n13. A resposta deve ser curta, direta e em português.`\n        },\n        {\n            role: \"user\",\n            content: `Solicitação: ${pergunta}\nLeitura atual fornecida pelo Node-RED: ${leitura}`\n        }\n    ]\n};\n\nreturn [msg, null];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 160,
+    "wires": [
+      [
+        "b2f0000000000004"
+      ],
+      [
+        "b2f0000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "b2f0000000000004",
+    "type": "http request",
+    "z": "b2f0000000000001",
+    "name": "Consultar Qwen local",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:8130/v1/chat/completions",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 690,
+    "y": 100,
+    "wires": [
+      [
+        "b2f0000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "b2f0000000000005",
+    "type": "function",
+    "z": "b2f0000000000001",
+    "name": "Preparar resposta para Grafana",
+    "func": "const cors = {\n    \"Access-Control-Allow-Origin\": \"*\",\n    \"Access-Control-Allow-Methods\": \"POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type\",\n    \"Content-Type\": \"application/json; charset=utf-8\"\n};\n\nfunction responderErro(texto, codigo = 502) {\n    msg.statusCode = codigo;\n    msg.headers = cors;\n    msg.payload = {\n        resposta: texto,\n        temperatura: msg.dadosConsulta?.temperatura ?? null,\n        estado: msg.dadosConsulta?.estado ?? null,\n        comandoExecutado: false,\n        confirmacaoPendente: false,\n        consultadoEm: new Date().toISOString()\n    };\n\n    return [msg, null];\n}\n\nif (msg.statusCode !== 200) {\n    return responderErro(\n        \"Não foi possível consultar a IA local.\"\n    );\n}\n\nconst conteudo = msg.payload?.choices?.[0]?.message?.content;\n\nif (!conteudo || !String(conteudo).trim()) {\n    return responderErro(\n        \"O Qwen não retornou uma resposta final.\"\n    );\n}\n\nconst jsonLimpo = String(conteudo)\n    .trim()\n    .replace(/^```(?:json)?\\s*/i, \"\")\n    .replace(/\\s*```$/i, \"\")\n    .trim();\n\nlet resultado;\n\ntry {\n    resultado = JSON.parse(jsonLimpo);\n} catch (erro) {\n    node.warn(\"Resposta inválida do Qwen: \" + jsonLimpo);\n\n    return responderErro(\n        \"A IA retornou um formato inválido. Nenhum comando foi executado.\"\n    );\n}\n\nif (\n    !resultado ||\n    typeof resultado !== \"object\" ||\n    Array.isArray(resultado)\n) {\n    return responderErro(\n        \"A IA retornou uma estrutura inválida. Nenhum comando foi executado.\"\n    );\n}\n\nconst acao = String(resultado.acao || \"nenhuma\")\n    .trim()\n    .toLowerCase();\n\nconst perguntaOriginal = String(msg.perguntaOriginal || \"\").trim();\n\nconst perguntaNormalizada = perguntaOriginal\n    .toLocaleLowerCase(\"pt-BR\")\n    .replace(/\\s+/g, \" \")\n    .trim();\n\nlet respostaFinal = String(resultado.resposta || \"\").trim();\n\nlet temperaturaResposta =\n    msg.dadosConsulta?.temperatura ?? null;\n\nlet estadoResposta =\n    msg.dadosConsulta?.estado ?? null;\n\nlet comandoExecutado = false;\nlet confirmacaoPendente = false;\nlet confirmacaoExpiraEm = null;\nlet mensagemMqtt = null;\n\nif (acao === \"simular_temperatura\") {\n    const valor = Number(resultado.valor);\n\n    if (!Number.isFinite(valor)) {\n        respostaFinal =\n            \"Comando recusado: a temperatura informada não é válida.\";\n    } else if (valor < 0 || valor > 100) {\n        respostaFinal =\n            \"Comando recusado: a temperatura simulada deve estar entre 0 e 100 °C.\";\n    } else {\n        const estadoCalculado =\n            valor >= 80 ? \"Alarme\" : \"Normal\";\n\n        mensagemMqtt = {\n            topic: \"automazoon/teste/temperatura\",\n            payload: valor,\n            qos: 0,\n            retain: false,\n            origem: \"ia_local\",\n            acao: \"simular_temperatura\"\n        };\n\n        global.set(\"iiotTemperatura\", valor);\n        global.set(\"iiotMomento\", Date.now());\n\n        temperaturaResposta = valor;\n        estadoResposta = estadoCalculado;\n        comandoExecutado = true;\n\n        respostaFinal =\n            `Comando validado: temperatura simulada ajustada para ${valor} °C. Estado: ${estadoCalculado}.`;\n\n        node.warn(\n            `Temperatura simulada autorizada pela IA: ${valor} °C`\n        );\n    }\n}\n\nelse if (acao === \"solicitar_parada_controlada\") {\n    const limiteConfirmacao = Date.now() + 30000;\n\n    global.set(\n        \"iaParadaPendenteAte\",\n        limiteConfirmacao\n    );\n\n    confirmacaoPendente = true;\n    confirmacaoExpiraEm =\n        new Date(limiteConfirmacao).toISOString();\n\n    respostaFinal =\n        \"Solicitação de parada controlada simulada criada. Digite exatamente “Confirmar parada” em até 30 segundos.\";\n\n    node.warn(\n        \"Solicitação de parada simulada aguardando confirmação.\"\n    );\n}\n\nelse if (acao === \"confirmar_parada_controlada\") {\n    const pendenteAte =\n        Number(global.get(\"iaParadaPendenteAte\"));\n\n    const confirmacaoExata =\n        perguntaNormalizada === \"confirmar parada\";\n\n    const confirmacaoNoPrazo =\n        Number.isFinite(pendenteAte) &&\n        Date.now() <= pendenteAte;\n\n    if (!confirmacaoExata) {\n        respostaFinal =\n            \"Confirmação recusada. Digite exatamente: Confirmar parada\";\n    } else if (!confirmacaoNoPrazo) {\n        global.set(\"iaParadaPendenteAte\", 0);\n\n        respostaFinal =\n            \"Nenhuma solicitação de parada está pendente ou o prazo de 30 segundos expirou.\";\n    } else {\n        global.set(\"iaParadaPendenteAte\", 0);\n\n        mensagemMqtt = {\n            topic: \"automazoon/teste/comando/parada\",\n            payload: true,\n            qos: 0,\n            retain: false,\n            origem: \"ia_local\",\n            acao: \"parada_controlada_simulada\"\n        };\n\n        comandoExecutado = true;\n\n        respostaFinal =\n            \"Parada controlada simulada confirmada e publicada no Node-RED.\";\n\n        node.warn(\n            \"Parada controlada simulada confirmada.\"\n        );\n    }\n}\n\nelse if (acao !== \"nenhuma\") {\n    respostaFinal =\n        `Comando recusado: a ação “${acao}” não está autorizada.`;\n}\n\nelse if (!respostaFinal) {\n    respostaFinal =\n        \"Consulta processada, mas a IA não forneceu uma resposta.\";\n}\n\nmsg.statusCode = 200;\nmsg.headers = cors;\n\nmsg.payload = {\n    resposta: respostaFinal,\n    temperatura: temperaturaResposta,\n    estado: estadoResposta,\n    comandoExecutado: comandoExecutado,\n    confirmacaoPendente: confirmacaoPendente,\n    confirmacaoExpiraEm: confirmacaoExpiraEm,\n    consultadoEm: new Date().toISOString()\n};\n\nreturn [msg, mensagemMqtt];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 940,
+    "y": 100,
+    "wires": [
+      [
+        "b2f0000000000006",
+        "b2f0000000000009"
+      ],
+      [
+        "05f720206757214b"
+      ]
+    ]
+  },
+  {
+    "id": "b2f0000000000006",
+    "type": "http response",
+    "z": "b2f0000000000001",
+    "name": "Responder ao Grafana",
+    "statusCode": "",
+    "headers": {},
+    "x": 1260,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "b2f0000000000007",
+    "type": "http in",
+    "z": "b2f0000000000001",
+    "name": "Permitir acesso do Grafana",
+    "url": "/api/ia/perguntar",
+    "method": "options",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 750,
+    "y": 220,
+    "wires": [
+      [
+        "b2f0000000000008"
+      ]
+    ]
+  },
+  {
+    "id": "b2f0000000000008",
+    "type": "function",
+    "z": "b2f0000000000001",
+    "name": "Responder CORS",
+    "func": "msg.statusCode = 204;\nmsg.headers = {\n    \"Access-Control-Allow-Origin\": \"*\",\n    \"Access-Control-Allow-Methods\": \"POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type\"\n};\nmsg.payload = \"\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1010,
+    "y": 220,
+    "wires": [
+      [
+        "b2f0000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "b2f0000000000009",
+    "type": "debug",
+    "z": "b2f0000000000001",
+    "name": "Resposta enviada ao Grafana",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1270,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "05f720206757214b",
+    "type": "mqtt out",
+    "z": "b2f0000000000001",
+    "name": "Publicar comando autorizado da IA",
+    "topic": "",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "60a8c8d788855e44",
+    "x": 1280,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "fb2c79700fb60e0b",
+    "type": "s7 in",
+    "z": "0a2e0c88e6fc53f5",
+    "endpoint": "4aa2d21dc6bdc035",
+    "mode": "single",
+    "variable": "Temperatura_C",
+    "diff": false,
+    "name": "Ler temperatura real do CLP",
+    "x": 440,
+    "y": 340,
+    "wires": [
+      [
+        "8f8b20a316538b84"
+      ]
+    ]
+  },
+  {
+    "id": "58bd155c100daf99",
+    "type": "debug",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "debug 6",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1040,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "8f8b20a316538b84",
+    "type": "function",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Validar temperatura do CLP",
+    "func": "let temperatura = Number(msg.payload);\n\nif (!Number.isFinite(temperatura)) {\n    node.warn(\"Temperatura inválida\");\n    return null;\n}\n\n// O CLP envia décimos de grau: 228 = 22,8 °C.\n// A simulação já envia o valor convertido: 23,4 °C.\nif (Math.abs(temperatura) > 150) {\n    temperatura = temperatura / 10;\n}\n\nif (temperatura < -20 || temperatura > 150) {\n    node.warn(`Temperatura fora da faixa: ${temperatura} °C`);\n    return null;\n}\n\nmsg.payload = Number(temperatura.toFixed(1));\nmsg.topic = \"automazoon/teste/temperatura\";\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 780,
+    "y": 340,
+    "wires": [
+      [
+        "58bd155c100daf99",
+        "a71bd04a9e3ca9fa"
+      ]
+    ]
+  },
+  {
+    "id": "fd8e35a6845d4203",
+    "type": "inject",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Simular temperatura 23,4 °C",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "23.4",
+    "payloadType": "num",
+    "x": 440,
+    "y": 420,
+    "wires": [
+      [
+        "8f8b20a316538b84"
+      ]
+    ]
+  },
+  {
+    "id": "a71bd04a9e3ca9fa",
+    "type": "mqtt out",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Publicar temperatura do CLP",
+    "topic": "automazoon/teste/temperatura",
+    "qos": "0",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "60a8c8d788855e44",
+    "x": 1100,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "ae1a5661fc0e50eb",
+    "type": "s7 in",
+    "z": "0a2e0c88e6fc53f5",
+    "endpoint": "4aa2d21dc6bdc035",
+    "mode": "single",
+    "variable": "Nivel_Raw",
+    "diff": false,
+    "name": "Ler nível bruto do CLP",
+    "x": 420,
+    "y": 480,
+    "wires": [
+      [
+        "d71fd1a7816f9fdf"
+      ]
+    ]
+  },
+  {
+    "id": "d71fd1a7816f9fdf",
+    "type": "function",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Validar nível bruto",
+    "func": "const nivelRaw = Number(msg.payload);\n\nif (!Number.isFinite(nivelRaw)) {\n    node.warn(\"Nível bruto inválido\");\n    return null;\n}\n\nif (nivelRaw < 0 || nivelRaw > 65535) {\n    node.warn(`Nível bruto fora da faixa WORD: ${nivelRaw}`);\n    return null;\n}\n\nmsg.topic = \"automazoon/clp/nivel/raw\";\nmsg.payload = nivelRaw;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 750,
+    "y": 480,
+    "wires": [
+      [
+        "1f7518526f2adf5c"
+      ]
+    ]
+  },
+  {
+    "id": "9b8011936f83529b",
+    "type": "inject",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Simular nível bruto 1000",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "1000",
+    "payloadType": "num",
+    "x": 430,
+    "y": 540,
+    "wires": [
+      [
+        "d71fd1a7816f9fdf"
+      ]
+    ]
+  },
+  {
+    "id": "1f7518526f2adf5c",
+    "type": "mqtt out",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Publicar nível bruto",
+    "topic": "automazoon/clp/nivel/raw",
+    "qos": "0",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "60a8c8d788855e44",
+    "x": 1070,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "ec92ddd4ab779f75",
+    "type": "mqtt in",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Receber nível bruto",
+    "topic": "automazoon/clp/nivel/raw",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 410,
+    "y": 620,
+    "wires": [
+      [
+        "4f52b0179c96992d",
+        "1098b53fb2d1d1b8"
+      ]
+    ]
+  },
+  {
+    "id": "4f52b0179c96992d",
+    "type": "debug",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Nível recebido via MQTT",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1090,
+    "y": 620,
+    "wires": []
+  },
+  {
+    "id": "1098b53fb2d1d1b8",
+    "type": "function",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Preparar nível para InfluxDB",
+    "func": "const nivelRaw = Number(msg.payload);\n\nif (!Number.isFinite(nivelRaw)) {\n    node.warn(\"Nível inválido para o InfluxDB\");\n    return null;\n}\n\nconst nivelSensor = nivelRaw / 10;\n\nmsg.payload = {\n    valor: nivelSensor,\n    bruto: nivelRaw\n};\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 780,
+    "y": 680,
+    "wires": [
+      [
+        "28dac6363e1367ac"
+      ]
+    ]
+  },
+  {
+    "id": "28dac6363e1367ac",
+    "type": "influxdb out",
+    "z": "0a2e0c88e6fc53f5",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Gravar nível bruto",
+    "measurement": "nivel_raw",
+    "precision": "",
+    "retentionPolicy": "",
+    "database": "database",
+    "precisionV18FluxV20": "ms",
+    "retentionPolicyV18Flux": "",
+    "org": "automacao",
+    "bucket": "automazoon_teste",
+    "x": 1070,
+    "y": 680,
+    "wires": []
+  },
+  {
+    "id": "ff976fd05f51a72f",
+    "type": "s7 in",
+    "z": "0a2e0c88e6fc53f5",
+    "endpoint": "4aa2d21dc6bdc035",
+    "mode": "single",
+    "variable": "Pressão",
+    "diff": false,
+    "name": "Ler pressão do CLP",
+    "x": 410,
+    "y": 260,
+    "wires": [
+      [
+        "3d0aa4b3d8b6fbc5"
+      ]
+    ]
+  },
+  {
+    "id": "3d0aa4b3d8b6fbc5",
+    "type": "function",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Converter Litro",
+    "func": "const bruto = Number(msg.payload);\n\nif (!Number.isFinite(bruto)) {\n    return null;\n}\n\nconst brutoZero = 4050;   // 0 bar\nconst brutoEm51 = 12180;  // 5,1 bar\n\nconst pressao = Math.max(\n    0,\n    (bruto - brutoZero) * 5.1 /\n    (brutoEm51 - brutoZero)\n);\n\nmsg.topic = \"automazoon/clp/pressao\";\nmsg.pressaoBruta = bruto;\nmsg.pressao = Number(pressao.toFixed(2));\nmsg.unidade = \"bar\";\n\nmsg.payload = msg.pressao;\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 740,
+    "y": 260,
+    "wires": [
+      [
+        "dd6a128641520330"
+      ]
+    ]
+  },
+  {
+    "id": "9d43d1274e8bb9cc",
+    "type": "debug",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Vazão",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1370,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "dd6a128641520330",
+    "type": "function",
+    "z": "0a2e0c88e6fc53f5",
+    "name": "Gravar a pressão no InfluxDB",
+    "func": "const pressao = Number(msg.payload);\n\nif (!Number.isFinite(pressao)) {\n    return null;\n}\n\nmsg.payload = [\n    { valor: pressao },\n    { origem: \"real\", unidade: \"bar\" }\n];\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1110,
+    "y": 260,
+    "wires": [
+      [
+        "9d43d1274e8bb9cc",
+        "6dc105fe0d7a2759"
+      ]
+    ]
+  },
+  {
+    "id": "6dc105fe0d7a2759",
+    "type": "influxdb out",
+    "z": "0a2e0c88e6fc53f5",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Pressão para o Inlfux",
+    "measurement": "pressao",
+    "precision": "",
+    "retentionPolicy": "",
+    "database": "database",
+    "precisionV18FluxV20": "ms",
+    "retentionPolicyV18Flux": "",
+    "org": "automacao",
+    "bucket": "automazoon_teste",
+    "x": 1420,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "a211f7579ccc5629",
+    "type": "mqtt in",
+    "z": "736a276a79b530de",
+    "name": "App — receber temperatura",
+    "topic": "automazoon/teste/temperatura",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 240,
+    "wires": [
+      [
+        "1e0cf7441c3b7241"
+      ]
+    ]
+  },
+  {
+    "id": "1e0cf7441c3b7241",
+    "type": "function",
+    "z": "736a276a79b530de",
+    "name": "Guardar temperatura",
+    "func": "const v=Number(msg.payload);if(msg.payload===null||msg.payload===''||!Number.isFinite(v))return null;\nconst real=msg.topic.startsWith('automazoon/clp/');\nif(real)global.set('automazoon_modo','real');\nelse if(global.get('automazoon_modo')==='real')return null;\nelse global.set('automazoon_modo','simulacao');\nglobal.set('automazoon_temperatura',v);global.set('automazoon_temperatura_atualizada',Date.now());\nconst history=global.get('automazoon_historico')||[];\nhistory.push({em:new Date().toISOString(),modo:global.get('automazoon_modo'),temperatura:global.get('automazoon_temperatura')??null,nivelBruto:global.get('automazoon_nivel_recebido')===true?(global.get('automazoon_nivel')??null):null});\nglobal.set('automazoon_historico',history.slice(-120));return null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "109450513b7d61c2",
+    "type": "mqtt in",
+    "z": "736a276a79b530de",
+    "name": "App — receber nível",
+    "topic": "automazoon/clp/nivel/raw",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 110,
+    "y": 300,
+    "wires": [
+      [
+        "f96e7109bb2eafec"
+      ]
+    ]
+  },
+  {
+    "id": "f96e7109bb2eafec",
+    "type": "function",
+    "z": "736a276a79b530de",
+    "name": "Guardar nível",
+    "func": "const v=Number(msg.payload);if(msg.payload===null||msg.payload===''||!Number.isFinite(v))return null;\nconst real=msg.topic.startsWith('automazoon/clp/');\nif(real)global.set('automazoon_modo','real');\nelse if(global.get('automazoon_modo')==='real')return null;\nelse global.set('automazoon_modo','simulacao');\nglobal.set('automazoon_nivel',v);global.set('automazoon_nivel_recebido',true);global.set('automazoon_nivel_atualizado',Date.now());\nconst history=global.get('automazoon_historico')||[];\nhistory.push({em:new Date().toISOString(),modo:global.get('automazoon_modo'),temperatura:global.get('automazoon_temperatura')??null,nivelBruto:global.get('automazoon_nivel_recebido')===true?(global.get('automazoon_nivel')??null):null});\nglobal.set('automazoon_historico',history.slice(-120));return null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 300,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "6c2634e9f8b98e77",
+    "type": "http in",
+    "z": "736a276a79b530de",
+    "name": "API — consultar estado",
+    "url": "/api/automazoon/estado",
+    "method": "get",
+    "upload": false,
+    "skipBodyParsing": false,
+    "swaggerDoc": "",
+    "x": 120,
+    "y": 360,
+    "wires": [
+      [
+        "dd508b87ac554848"
+      ]
+    ]
+  },
+  {
+    "id": "dd508b87ac554848",
+    "type": "function",
+    "z": "736a276a79b530de",
+    "name": "Montar estado do Automazoon",
+    "func": "const classify = (value) => {\n    const t = Number(value);\n    if (!Number.isFinite(t)) return 'Sem dados';\n    if (t < 22) return 'Extremamente baixa';\n    if (t <= 35) return 'Normal';\n    if (t <= 40) return 'Elevada';\n    if (t <= 45) return 'Alerta';\n    return 'Perigo';\n};\nconst temperatura = global.get('automazoon_temperatura');\nconst nivel = global.get('automazoon_nivel');\nconst nivelConfiavel = global.get('automazoon_nivel_recebido') === true;\nconst tt = global.get('automazoon_temperatura_atualizada');\nconst nt = global.get('automazoon_nivel_atualizado');\nconst iso = value => Number.isFinite(value) ? new Date(value).toISOString() : null;\nmsg.headers = {\n    'Content-Type': 'application/json; charset=utf-8',\n    'Access-Control-Allow-Origin': '*',\n    'Cache-Control': 'no-store'\n};\nmsg.payload = {\n    online: true,\n    modo: global.get('automazoon_modo') || 'desconhecido',\n    temperatura: Number.isFinite(temperatura) ? temperatura : null,\n    nivelBruto: Number.isFinite(nivel) && nivelConfiavel ? nivel : null,\n    estadoTemperatura: classify(temperatura),\n    temperaturaAtualizadaEm: iso(tt),\n    nivelAtualizadoEm: nivelConfiavel ? iso(nt) : null,\n    atualizadoEm: iso(Number.isFinite(tt) ? tt : nt),\n    motor: {\n        estado: global.get('automazoon_modo') === 'simulacao'\n            ? 'simulado — sem atuação física'\n            : 'desconhecido',\n        comandoPendente: false\n    },\n    historico: global.get('automazoon_historico') || [],\n    roteiro: global.get('automazoon_demo') || { ativo: false }\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 360,
+    "wires": [
+      [
+        "ad7ab32d120886fb"
+      ]
+    ]
+  },
+  {
+    "id": "ad7ab32d120886fb",
+    "type": "http response",
+    "z": "736a276a79b530de",
+    "name": "Responder estado",
+    "statusCode": "",
+    "headers": {},
+    "x": 810,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "mobile-v2-level-in",
+    "type": "mqtt in",
+    "z": "736a276a79b530de",
+    "name": "SIMULAÇÃO — nível bruto",
+    "topic": "automazoon/teste/nivel/raw",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 110,
+    "y": 450,
+    "wires": [
+      [
+        "f96e7109bb2eafec",
+        "mobile-v2-level-influx"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v2-real-temp",
+    "type": "mqtt in",
+    "z": "736a276a79b530de",
+    "name": "Temperatura real — somente leitura",
+    "topic": "automazoon/clp/temperatura",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 510,
+    "wires": [
+      [
+        "1e0cf7441c3b7241"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v2-level-influx",
+    "type": "function",
+    "z": "736a276a79b530de",
+    "name": "Rotular nível simulado para InfluxDB",
+    "func": "const valor=Number(msg.payload);if(!Number.isFinite(valor)||global.get('automazoon_modo')==='real')return null;msg.payload=[{valor},{origem:'simulacao',fonte:'nivel_simulado_explicito'}];return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 780,
+    "y": 450,
+    "wires": [
+      [
+        "mobile-v2-level-out"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v2-level-out",
+    "type": "influxdb out",
+    "z": "736a276a79b530de",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "SIMULAÇÃO explícita — nível bruto v2",
+    "measurement": "nivel_simulado_v2",
+    "precision": "",
+    "retentionPolicy": "",
+    "database": "database",
+    "precisionV18FluxV20": "ms",
+    "retentionPolicyV18Flux": "",
+    "org": "automacao",
+    "bucket": "automazoon_teste",
+    "x": 1160,
+    "y": 460,
+    "wires": []
+  },
+  {
+    "id": "mobile-v2-demo",
+    "type": "function",
+    "z": "mobile-v2-tab",
+    "name": "Roteiro SIMULADO — 56 s / sem comando físico",
+    "func": "const remote=msg.req?._req?.socket?.remoteAddress||msg.req?.socket?.remoteAddress;\nif(msg.req&&!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(remote)){msg.statusCode=403;msg.payload={resposta:'Somente o backend local pode solicitar o roteiro.'};return [null,msg];}\nconst action=msg.payload?.acao||msg.payload;\nconst reply=(status,payload)=>{if(msg.res){msg.statusCode=status;msg.headers={'Content-Type':'application/json'};msg.payload=payload;return [null,msg]}node.status({fill:status===200?'blue':'yellow',shape:'ring',text:payload.resposta});return null};\nconst stop=()=>{const t=context.get('timer');if(t)clearInterval(t);context.set('timer',null);global.set('automazoon_demo',{ativo:false});};\nif(action==='interromper'){stop();return reply(200,{resposta:'Roteiro simulado interrompido com segurança.',iniciado:false})}\nif(action!=='iniciar')return reply(400,{resposta:'Ação inválida'});\nif(global.get('automazoon_modo')!=='simulacao')return reply(409,{resposta:'Bloqueado: modo não é simulação.'});\nif(global.get('automazoon_demo')?.ativo)return reply(409,{resposta:'Já existe um roteiro em execução.'});\nconst steps=[{t:27,n:0,nome:'Ambiente normal'},{t:29,n:400,nome:'Nível subindo'},{t:37,n:800,nome:'Temperatura elevada'},{t:43,n:1000,nome:'Alerta'},{t:47,n:1000,nome:'Perigo demonstrativo'},{t:38,n:400,nome:'Nível descendo'},{t:28,n:0,nome:'Retorno ao normal'}];\nlet i=0;const emit=()=>{if(global.get('automazoon_modo')!=='simulacao'){stop();return}\nif(i>=steps.length){stop();node.status({fill:'green',shape:'dot',text:'Roteiro concluído — simulação'});return}\nconst s=steps[i++];global.set('automazoon_demo',{ativo:true,etapa:i,total:steps.length,nome:s.nome,iniciadoEm:started});\nnode.send([[{topic:'automazoon/teste/temperatura',payload:s.t},{topic:'automazoon/teste/nivel/raw',payload:s.n}],null]);node.status({fill:'blue',shape:'dot',text:'SIMULAÇÃO '+i+'/7 '+s.nome});};\nconst started=new Date().toISOString();global.set('automazoon_demo',{ativo:true});emit();context.set('timer',setInterval(emit,8000));\nreturn reply(200,{resposta:'Roteiro SIMULADO iniciado: sete etapas de oito segundos, sem atuação física.',iniciado:true});",
+    "outputs": 2,
+    "noerr": 0,
+    "initialize": "global.set('automazoon_demo',{ativo:false});",
+    "finalize": "const t=context.get('timer');if(t)clearInterval(t);global.set('automazoon_demo',{ativo:false});",
+    "libs": [],
+    "x": 610,
+    "y": 160,
+    "wires": [
+      [
+        "mobile-v2-demo-out"
+      ],
+      [
+        "mobile-v2-demo-response"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v2-iniciar",
+    "type": "inject",
+    "z": "mobile-v2-tab",
+    "name": "INICIAR SIMULAÇÃO LOCAL — nunca aciona CLP",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "once": false,
+    "payload": "iniciar",
+    "payloadType": "str",
+    "x": 210,
+    "y": 80,
+    "wires": [
+      [
+        "mobile-v2-demo"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v2-interromper",
+    "type": "inject",
+    "z": "mobile-v2-tab",
+    "name": "INTERROMPER ROTEIRO SIMULADO",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "once": false,
+    "payload": "interromper",
+    "payloadType": "str",
+    "x": 210,
+    "y": 240,
+    "wires": [
+      [
+        "mobile-v2-demo"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v2-demo-http",
+    "type": "http in",
+    "z": "mobile-v2-tab",
+    "name": "Somente loopback — backend autorizado",
+    "url": "/api/mobile/demo",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 210,
+    "y": 160,
+    "wires": [
+      [
+        "mobile-v2-demo"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v2-demo-response",
+    "type": "http response",
+    "z": "mobile-v2-tab",
+    "name": "Resultado",
+    "statusCode": "",
+    "headers": {},
+    "x": 960,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "mobile-v2-demo-out",
+    "type": "mqtt out",
+    "z": "mobile-v2-tab",
+    "name": "SOMENTE tópicos automazoon/teste",
+    "topic": "",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "60a8c8d788855e44",
+    "x": 1030,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "mobile-v2-history-http",
+    "type": "http in",
+    "z": "mobile-v2-tab",
+    "name": "Histórico real do InfluxDB — somente leitura",
+    "url": "/api/mobile/historico",
+    "method": "get",
+    "upload": false,
+    "x": 200,
+    "y": 340,
+    "wires": [
+      [
+        "mobile-v2-history-query"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v2-history-query",
+    "type": "influxdb in",
+    "z": "mobile-v2-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Última hora / limite 120 campos",
+    "query": "from(bucket: \"automazoon_teste\") |> range(start: -1h) |> filter(fn: (r) => (r._measurement == \"temperatura_ambiente_v2\" or r._measurement == \"nivel_simulado_v2\" or r._measurement == \"nivel_raw\") and r._field == \"valor\") |> group() |> sort(columns: [\"_time\"], desc: true) |> limit(n: 120)",
+    "rawOutput": false,
+    "precision": "",
+    "retentionPolicy": "",
+    "org": "automacao",
+    "x": 550,
+    "y": 340,
+    "wires": [
+      [
+        "mobile-v2-history-result"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v2-history-result",
+    "type": "function",
+    "z": "mobile-v2-tab",
+    "name": "Histórico sem credenciais",
+    "func": "const rows=Array.isArray(msg.payload)?msg.payload:[];msg.headers={'Content-Type':'application/json'};msg.payload={fonte:'InfluxDB',janela:'1h',dados:rows.slice(0,120).map(r=>({em:r._time,tipo:(r._measurement==='nivel_raw'||r._measurement==='nivel_simulado_v2')?'nivelBruto':r._field==='estado'?'classificacao':'temperatura',valor:r._value,modo:r.origem||'legado — origem não rotulada'}))};return msg;",
+    "outputs": 1,
+    "x": 830,
+    "y": 340,
+    "wires": [
+      [
+        "mobile-v2-history-response"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v2-history-response",
+    "type": "http response",
+    "z": "mobile-v2-tab",
+    "name": "Histórico JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 1120,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "mobile-v2-history-catch",
+    "type": "catch",
+    "z": "mobile-v2-tab",
+    "name": "Falha real de consulta",
+    "scope": [
+      "mobile-v2-history-query"
+    ],
+    "uncaught": false,
+    "x": 490,
+    "y": 420,
+    "wires": [
+      [
+        "mobile-v2-history-error"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v2-history-error",
+    "type": "function",
+    "z": "mobile-v2-tab",
+    "name": "Não inventar histórico",
+    "func": "msg.statusCode=503;msg.headers={'Content-Type':'application/json'};msg.payload={erro:'Histórico InfluxDB indisponível.'};delete msg.error;return msg;",
+    "outputs": 1,
+    "x": 790,
+    "y": 420,
+    "wires": [
+      [
+        "mobile-v2-history-response"
+      ]
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0010",
+    "type": "s7 in",
+    "z": "a1f50c328a2e0001",
+    "endpoint": "a1f50c328a2e0100",
+    "mode": "single",
+    "variable": "Nivel_LT3023",
+    "diff": true,
+    "name": "LT3023 — Nivel MD60",
+    "x": 170,
+    "y": 100,
+    "wires": [
+      [
+        "a1f50c328a2e0020"
+      ]
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0020",
+    "type": "function",
+    "z": "a1f50c328a2e0001",
+    "name": "Preparar nivel LT3023",
+    "func": "const bruto = Number(msg.payload);\n\nif (\n    msg.payload === null ||\n    msg.payload === \"\" ||\n    !Number.isFinite(bruto)\n) {\n    return null;\n}\n\n// Corrige o código caso chegue como WORD/UINT.\nlet valorAssinado = bruto;\n\nif (valorAssinado > 32767) {\n    valorAssinado -= 65536;\n}\n\nconst MINIMO_RAW = 40;\nconst MAXIMO_RAW = 325;\n\nlet percentual;\nlet estado;\n\n// 32776 convertido para INT é -32760.\n// Esse valor significa nível abaixo da faixa.\nif (valorAssinado === -32760) {\n    percentual = 0;\n    estado = \"abaixo_da_faixa\";\n} else if (\n    valorAssinado === 32760 ||\n    valorAssinado === 32764\n) {\n    percentual = null;\n    estado = \"sem_dados\";\n} else {\n    percentual =\n        ((valorAssinado - MINIMO_RAW) /\n        (MAXIMO_RAW - MINIMO_RAW)) * 100;\n\n    percentual = Math.max(\n        0,\n        Math.min(100, percentual)\n    );\n\n    percentual = Number(\n        percentual.toFixed(1)\n    );\n\n    estado = \"valido\";\n}\n\nmsg.payload = [\n    {\n        valor: percentual,\n        nivel_percentual: percentual,\n        valor_bruto: bruto,\n        valor_assinado: valorAssinado,\n        estado: estado\n    },\n    {\n        sensor: \"LT3023\",\n        endereco: \"MDI60\",\n        origem: \"real\",\n        unidade: \"%\"\n    }\n];\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 100,
+    "wires": [
+      [
+        "a1f50c328a2e0070",
+        "a1f50c328a2e0080"
+      ]
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0011",
+    "type": "s7 in",
+    "z": "a1f50c328a2e0001",
+    "endpoint": "a1f50c328a2e0100",
+    "mode": "single",
+    "variable": "Temperatura_LT3023",
+    "diff": true,
+    "name": "LT3023 — Temperatura IW72",
+    "x": 190,
+    "y": 180,
+    "wires": [
+      [
+        "a1f50c328a2e0021"
+      ]
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0021",
+    "type": "function",
+    "z": "a1f50c328a2e0001",
+    "name": "Converter temperatura ÷ 10",
+    "func": "const raw = Number(msg.payload);\nif (!Number.isFinite(raw)) return null;\nmsg.raw = raw;\nmsg.payload = Number((raw / 10).toFixed(1));\nmsg.topic = \"automazoon/clp/temperatura/lt3023\";\nmsg.sensor = \"LT3023\";\nmsg.endereco = \"IW72\";\nmsg.grandeza = \"temperatura\";\nmsg.unidade = \"°C\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 180,
+    "wires": [
+      [
+        "a1f50c328a2e0071",
+        "a1f50c328a2e0080"
+      ]
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0012",
+    "type": "s7 in",
+    "z": "a1f50c328a2e0001",
+    "endpoint": "a1f50c328a2e0100",
+    "mode": "single",
+    "variable": "Pressao_Externa_DP2200",
+    "diff": true,
+    "name": "DP2200 — Pressao externa IW77",
+    "x": 200,
+    "y": 260,
+    "wires": [
+      [
+        "a1f50c328a2e0022"
+      ]
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0022",
+    "type": "function",
+    "z": "a1f50c328a2e0001",
+    "name": "Converter DP2200 para bar",
+    "func": "const raw = Number(msg.payload);\nif (!Number.isFinite(raw)) return null;\nconst bar = Math.max(0, (raw - 4050) * 5.1 / (12180 - 4050));\nmsg.raw = raw;\nmsg.payload = Number(bar.toFixed(2));\nmsg.topic = \"automazoon/clp/pressao/dp2200\";\nmsg.sensor = \"DP2200\";\nmsg.endereco = \"IW77\";\nmsg.grandeza = \"pressao_externa_amostra\";\nmsg.unidade = \"bar\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 260,
+    "wires": [
+      [
+        "a1f50c328a2e0072",
+        "a1f50c328a2e0080"
+      ]
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0013",
+    "type": "s7 in",
+    "z": "a1f50c328a2e0001",
+    "endpoint": "a1f50c328a2e0100",
+    "mode": "single",
+    "variable": "Pressao_PN2594",
+    "diff": true,
+    "name": "PN2594 — Pressao principal IW82",
+    "x": 200,
+    "y": 340,
+    "wires": [
+      [
+        "a1f50c328a2e0023"
+      ]
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0023",
+    "type": "function",
+    "z": "a1f50c328a2e0001",
+    "name": "PN2594 — manter bruto",
+    "func": "const raw = Number(msg.payload);\nif (!Number.isFinite(raw)) return null;\nmsg.raw = raw;\nmsg.payload = raw;\nmsg.topic = \"automazoon/clp/pressao/pn2594/raw\";\nmsg.sensor = \"PN2594\";\nmsg.endereco = \"IW82\";\nmsg.grandeza = \"pressao_principal\";\nmsg.unidade = \"raw\";\nmsg.calibracaoPendente = true;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 340,
+    "wires": [
+      [
+        "a1f50c328a2e0073",
+        "a1f50c328a2e0080"
+      ]
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0014",
+    "type": "s7 in",
+    "z": "a1f50c328a2e0001",
+    "endpoint": "a1f50c328a2e0100",
+    "mode": "single",
+    "variable": "Nivel_LMT100",
+    "diff": true,
+    "name": "LMT100 — Nivel IW85",
+    "x": 170,
+    "y": 420,
+    "wires": [
+      [
+        "a1f50c328a2e0024"
+      ]
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0024",
+    "type": "function",
+    "z": "a1f50c328a2e0001",
+    "name": "LMT100 — manter bruto",
+    "func": "const raw = Number(msg.payload);\nif (!Number.isFinite(raw)) return null;\nmsg.raw = raw;\nmsg.payload = raw;\nmsg.topic = \"automazoon/clp/nivel/lmt100/raw\";\nmsg.sensor = \"LMT100\";\nmsg.endereco = \"IW85\";\nmsg.grandeza = \"nivel_complementar\";\nmsg.unidade = \"raw\";\nmsg.calibracaoPendente = true;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 420,
+    "wires": [
+      [
+        "a1f50c328a2e0074",
+        "a1f50c328a2e0080"
+      ]
+    ]
+  },
+  {
+    "id": "a1f50c328a2e0070",
+    "type": "debug",
+    "z": "a1f50c328a2e0001",
+    "name": "Nivel LT3023",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 700,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "a1f50c328a2e0071",
+    "type": "debug",
+    "z": "a1f50c328a2e0001",
+    "name": "Temperatura LT3023 °C",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 730,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "a1f50c328a2e0072",
+    "type": "debug",
+    "z": "a1f50c328a2e0001",
+    "name": "Pressao externa DP2200 br",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 750,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "a1f50c328a2e0073",
+    "type": "debug",
+    "z": "a1f50c328a2e0001",
+    "name": "Pressao PN2594 RAW",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 730,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "a1f50c328a2e0074",
+    "type": "debug",
+    "z": "a1f50c328a2e0001",
+    "name": "Nivel LMT100 RAW",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 720,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "a1f50c328a2e0080",
+    "type": "mqtt out",
+    "z": "a1f50c328a2e0001",
+    "name": "Publicar sensores no MQTT",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "a1f50c328a2e0200",
+    "x": 750,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-email-link-in",
+    "type": "link in",
+    "z": "a1f50c328a2e0001",
+    "name": "Relatório semanal Mobile v3",
+    "links": [
+      "mobile-v3-email-link-out"
+    ],
+    "x": 825,
+    "y": 20,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "mobile-v3-comment",
+    "type": "comment",
+    "z": "mobile-v3-tab",
+    "name": "SOMENTE LEITURA — IW68, IW72, IW77, IW82 e IW85",
+    "info": "IW68 nível LT3023; IW72 temperatura LT3023; IW77 pressão externa DP2200; IW82 pressão principal PN2594; IW85 nível pontual LMT100.",
+    "x": 340,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-temp-in",
+    "type": "mqtt in",
+    "z": "mobile-v3-tab",
+    "name": "LT3023 — temperatura IW72",
+    "topic": "automazoon/clp/temperatura/lt3023",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 100,
+    "wires": [
+      [
+        "mobile-v3-temp-store"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-temp-store",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Guardar temperatura LT3023",
+    "func": "const v=Number(msg.payload);if(msg.payload===null||msg.payload===''||!Number.isFinite(v))return null;const now=Date.now();global.set('automazoon_temperatura',v);global.set('automazoon_temperatura_atualizada',now);global.set('automazoon_modo','real');msg.payload=[{valor:v},{sensor:'LT3023',endereco:'IW72',origem:'real',unidade:'celsius'}];return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 100,
+    "wires": [
+      [
+        "mobile-v3-temp-influx"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-temp-influx",
+    "type": "influxdb out",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Gravar temperatura LT3023",
+    "measurement": "temperatura_lt3023",
+    "precision": "",
+    "retentionPolicy": "",
+    "bucket": "automazoon_teste",
+    "x": 760,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-level-in",
+    "type": "mqtt in",
+    "z": "mobile-v3-tab",
+    "name": "LT3023 — nível IW68",
+    "topic": "automazoon/clp/nivel/lt3023/raw",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 160,
+    "wires": [
+      [
+        "mobile-v3-level-store"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-level-store",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Guardar nível LT3023",
+    "func": "const valorRecebido = Number(msg.payload);\n\nif (\n    msg.payload === null ||\n    msg.payload === \"\" ||\n    !Number.isFinite(valorRecebido)\n) {\n    return null;\n}\n\n// O valor recebido de MDI60 já é o percentual calculado no TIA.\nconst percentual = Number(\n    Math.max(0, Math.min(100, valorRecebido)).toFixed(1)\n);\n\nconst now = Date.now();\n\nglobal.set(\"automazoon_nivel\", percentual);\nglobal.set(\"automazoon_nivel_percentual\", percentual);\nglobal.set(\"automazoon_nivel_assinado\", null);\nglobal.set(\"automazoon_nivel_cm\", null);\nglobal.set(\"automazoon_nivel_estado\", \"valido\");\nglobal.set(\"automazoon_nivel_recebido\", true);\nglobal.set(\"automazoon_nivel_atualizado\", now);\nglobal.set(\"automazoon_modo\", \"real\");\n\nmsg.payload = [\n    {\n        valor: percentual,\n        nivel_percentual: percentual\n    },\n    {\n        sensor: \"LT3023\",\n        endereco: \"MDI60\",\n        origem: \"real\",\n        unidade: \"%\"\n    }\n];\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 460,
+    "y": 160,
+    "wires": [
+      [
+        "mobile-v3-level-influx"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-level-influx",
+    "type": "influxdb out",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Gravar nível LT3023",
+    "measurement": "nivel_lt3023_raw",
+    "precision": "",
+    "retentionPolicy": "",
+    "bucket": "automazoon_teste",
+    "x": 750,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-dp-in",
+    "type": "mqtt in",
+    "z": "mobile-v3-tab",
+    "name": "DP2200 — pressão IW77",
+    "topic": "automazoon/clp/pressao/dp2200",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 220,
+    "wires": [
+      [
+        "mobile-v3-dp-store"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-dp-store",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Guardar pressão externa",
+    "func": "const v=Number(msg.payload);if(msg.payload===null||msg.payload===''||!Number.isFinite(v))return null;global.set('automazoon_pressao_externa',v);global.set('automazoon_pressao_externa_atualizada',Date.now());msg.payload=[{valor:v},{sensor:'DP2200',endereco:'IW77',origem:'amostra',unidade:'bar'}];return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 220,
+    "wires": [
+      [
+        "mobile-v3-dp-influx"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-dp-influx",
+    "type": "influxdb out",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Gravar pressão externa",
+    "measurement": "pressao_externa",
+    "precision": "",
+    "retentionPolicy": "",
+    "bucket": "automazoon_teste",
+    "x": 750,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-pn-in",
+    "type": "mqtt in",
+    "z": "mobile-v3-tab",
+    "name": "PN2594 — pressão principal IW82",
+    "topic": "automazoon/clp/pressao/pn2594/raw",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 200,
+    "y": 280,
+    "wires": [
+      [
+        "mobile-v3-pn-store"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-pn-store",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Guardar pressão principal RAW",
+    "func": "const v=Number(msg.payload);if(msg.payload===null||msg.payload===''||!Number.isFinite(v))return null;global.set('automazoon_pressao_principal_raw',v);global.set('automazoon_pressao_principal_atualizada',Date.now());msg.payload=[{valor:v},{sensor:'PN2594',endereco:'IW82',origem:'real',unidade:'raw'}];return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 490,
+    "y": 280,
+    "wires": [
+      [
+        "mobile-v3-pn-influx"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-pn-influx",
+    "type": "influxdb out",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Gravar PN2594 RAW",
+    "measurement": "pressao_principal_raw",
+    "precision": "",
+    "retentionPolicy": "",
+    "bucket": "automazoon_teste",
+    "x": 750,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-lmt-in",
+    "type": "mqtt in",
+    "z": "mobile-v3-tab",
+    "name": "LMT100 — nível pontual IW85",
+    "topic": "automazoon/clp/nivel/lmt100/raw",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 340,
+    "wires": [
+      [
+        "mobile-v3-lmt-store"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-lmt-store",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Guardar LMT100 como digital",
+    "func": "const v = Number(msg.payload);\n\nif (\n    msg.payload === null ||\n    msg.payload === '' ||\n    !Number.isFinite(v)\n) {\n    return null;\n}\n\n// O sensor apresenta valor de repouso 2.\n// Consideramos detectado somente acima de 5.\nconst detectado = v > 5;\n\nglobal.set('automazoon_nivel_pontual_raw', v);\nglobal.set('automazoon_nivel_pontual_detectado', detectado);\nglobal.set('automazoon_nivel_pontual_atualizado', Date.now());\n\nmsg.payload = [\n    {\n        valor: v,\n        detectado: detectado ? 1 : 0\n    },\n    {\n        sensor: 'LMT100',\n        endereco: 'IW85',\n        origem: 'real',\n        unidade: 'raw'\n    }\n];\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 340,
+    "wires": [
+      [
+        "mobile-v3-lmt-influx"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-lmt-influx",
+    "type": "influxdb out",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Gravar LMT100 RAW",
+    "measurement": "nivel_pontual_raw",
+    "precision": "",
+    "retentionPolicy": "",
+    "bucket": "automazoon_teste",
+    "x": 750,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-state-http",
+    "type": "http in",
+    "z": "mobile-v3-tab",
+    "name": "Mobile v3 — consultar estado",
+    "url": "/api/mobile/v3/estado",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 190,
+    "y": 430,
+    "wires": [
+      [
+        "mobile-v3-state-function"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-state-function",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Montar estado Mobile v3",
+    "func": "const finite = value => {\n    return (\n        value !== null &&\n        value !== \"\" &&\n        Number.isFinite(Number(value))\n    );\n};\n\nconst iso = value => {\n    return Number.isFinite(Number(value))\n        ? new Date(Number(value)).toISOString()\n        : null;\n};\n\nconst limitarPercentual = value => {\n    if (!finite(value)) {\n        return null;\n    }\n\n    return Number(\n        Math.max(\n            0,\n            Math.min(100, Number(value))\n        ).toFixed(1)\n    );\n};\n\nconst classify = value => {\n    const temperatura = Number(value);\n\n    if (!Number.isFinite(temperatura)) {\n        return \"Sem dados\";\n    }\n\n    if (temperatura < 22) {\n        return \"Extremamente baixa\";\n    }\n\n    if (temperatura <= 35) {\n        return \"Normal\";\n    }\n\n    if (temperatura <= 40) {\n        return \"Elevada\";\n    }\n\n    if (temperatura <= 45) {\n        return \"Alerta\";\n    }\n\n    return \"Perigo\";\n};\n\n// Valores principais\nconst temperatura =\n    global.get(\"automazoon_temperatura\");\n\n// Este valor já chega de MDI60 entre 0 e 100.\nconst nivel =\n    global.get(\"automazoon_nivel\");\n\nconst nivelPercentual =\n    limitarPercentual(nivel);\n\n// Mantém o contexto sincronizado.\nif (nivelPercentual !== null) {\n    global.set(\n        \"automazoon_nivel_percentual\",\n        nivelPercentual\n    );\n}\n\n// Horários\nconst temperaturaAtualizada =\n    global.get(\"automazoon_temperatura_atualizada\");\n\nconst nivelAtualizado =\n    global.get(\"automazoon_nivel_atualizado\");\n\n// Pressões\nconst pressaoExterna =\n    global.get(\"automazoon_pressao_externa\");\n\nconst pressaoExternaAtualizada =\n    global.get(\"automazoon_pressao_externa_atualizada\");\n\nconst pressaoPrincipal =\n    global.get(\"automazoon_pressao_principal_raw\");\n\nconst pressaoPrincipalAtualizada =\n    global.get(\"automazoon_pressao_principal_atualizada\");\n\n// LMT100\nconst nivelPontual =\n    global.get(\"automazoon_nivel_pontual_raw\");\n\nconst nivelPontualDetectado =\n    global.get(\"automazoon_nivel_pontual_detectado\");\n\nconst nivelPontualAtualizado =\n    global.get(\"automazoon_nivel_pontual_atualizado\");\n\nconst times = [\n    temperaturaAtualizada,\n    nivelAtualizado,\n    pressaoExternaAtualizada,\n    pressaoPrincipalAtualizada,\n    nivelPontualAtualizado\n]\n    .map(Number)\n    .filter(Number.isFinite);\n\nmsg.headers = {\n    \"Content-Type\": \"application/json; charset=utf-8\",\n    \"Access-Control-Allow-Origin\": \"*\",\n    \"Cache-Control\": \"no-store\"\n};\n\nmsg.payload = {\n    online: true,\n\n    modo:\n        global.get(\"automazoon_modo\") ||\n        \"desconhecido\",\n\n    temperatura:\n        finite(temperatura)\n            ? Number(temperatura)\n            : null,\n\n    // Mantido por compatibilidade com o aplicativo.\n    // Agora este campo também contém percentual.\n    nivelBruto:\n        nivelPercentual,\n\n    nivelAssinado:\n        null,\n\n    nivelCm:\n        null,\n\n    nivelPercentual:\n        nivelPercentual,\n\n    nivelEstado:\n        nivelPercentual !== null\n            ? \"valido\"\n            : \"sem_dados\",\n\n    pressaoExterna:\n        finite(pressaoExterna)\n            ? Number(pressaoExterna)\n            : null,\n\n    pressaoPrincipalBruta:\n        finite(pressaoPrincipal)\n            ? Number(pressaoPrincipal)\n            : null,\n\n    pressaoPrincipalUnidade:\n        \"raw\",\n\n    nivelPontualBruto:\n        finite(nivelPontual)\n            ? Number(nivelPontual)\n            : null,\n\n    nivelPontualDetectado:\n        typeof nivelPontualDetectado === \"boolean\"\n            ? nivelPontualDetectado\n            : null,\n\n    estadoTemperatura:\n        classify(temperatura),\n\n    temperaturaAtualizadaEm:\n        iso(temperaturaAtualizada),\n\n    nivelAtualizadoEm:\n        iso(nivelAtualizado),\n\n    pressaoAtualizadaEm:\n        iso(\n            Math.max(\n                Number(pressaoExternaAtualizada) || 0,\n                Number(pressaoPrincipalAtualizada) || 0\n            ) || NaN\n        ),\n\n    nivelPontualAtualizadoEm:\n        iso(nivelPontualAtualizado),\n\n    atualizadoEm:\n        times.length\n            ? iso(Math.max(...times))\n            : null,\n\n    motor: {\n        estado:\n            global.get(\"automazoon_modo\") === \"simulacao\"\n                ? \"simulado — sem atuação física\"\n                : \"desconhecido\",\n\n        comandoPendente: false\n    },\n\n    emergencia: {\n        acionada: null,\n        estado: \"desconhecida\",\n        somenteLeitura: true\n    },\n\n    controle: {\n        disponivel: false,\n        motivo:\n            \"Endereços do CLP ainda não confirmados\"\n    },\n\n    historico:\n        global.get(\"automazoon_historico\") || []\n};\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 430,
+    "wires": [
+      [
+        "mobile-v3-state-response"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-state-response",
+    "type": "http response",
+    "z": "mobile-v3-tab",
+    "name": "Responder estado Mobile v3",
+    "statusCode": "",
+    "headers": {},
+    "x": 750,
+    "y": 430,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-report-http",
+    "type": "http in",
+    "z": "mobile-v3-tab",
+    "name": "Mobile v3 — relatório semanal",
+    "url": "/api/mobile/relatorio/semanal",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 190,
+    "y": 520,
+    "wires": [
+      [
+        "mobile-v3-report-prepare"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-report-prepare",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Preparar relatório",
+    "func": "msg.enviarEmail=msg.payload?.enviarEmail===true;msg.payload={};return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 520,
+    "wires": [
+      [
+        "mobile-v3-report-query"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-report-query",
+    "type": "influxdb in",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Consultar últimos sete dias",
+    "query": "from(bucket: \"automazoon_teste\") |> range(start: -7d) |> filter(fn: (r) => (r._measurement == \"temperatura_lt3023\" or r._measurement == \"temperatura_simulada\" or r._measurement == \"nivel_lt3023_raw\" or r._measurement == \"nivel_raw\" or r._measurement == \"pressao_externa\" or r._measurement == \"pressao\" or r._measurement == \"pressao_principal_raw\" or r._measurement == \"nivel_pontual_raw\") and (r._field == \"valor\" or r._field == \"bruto\")) |> group() |> sort(columns: [\"_time\"], desc: false) |> limit(n: 5000)",
+    "rawOutput": false,
+    "precision": "",
+    "retentionPolicy": "",
+    "org": "automacao",
+    "x": 700,
+    "y": 520,
+    "wires": [
+      [
+        "mobile-v3-report-result"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-report-result",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Gerar texto e opcionalmente e-mail",
+    "func": "const rows=Array.isArray(msg.payload)?msg.payload:[];const labels={temperatura_lt3023:'Temperatura LT3023 (°C)',temperatura_simulada:'Temperatura simulada (°C)',nivel_lt3023_raw:'Nível LT3023 (raw)',nivel_raw:'Nível legado (raw)',pressao_externa:'Pressão externa DP2200 (bar)',pressao:'Pressão externa (bar)',pressao_principal_raw:'Pressão principal PN2594 (raw)',nivel_pontual_raw:'Nível pontual LMT100 (raw)'};const groups={};for(const row of rows){const n=Number(row._value);if(!Number.isFinite(n))continue;const key=row._measurement||'outros';(groups[key]??=[]).push(n)}const lines=['RELATÓRIO SEMANAL — AUTOMAZOOM','Período: últimos 7 dias','Gerado em: '+new Date().toLocaleString('pt-BR'),''];for(const [key,values] of Object.entries(groups)){const avg=values.reduce((a,b)=>a+b,0)/values.length;lines.push((labels[key]||key)+': mínimo '+Math.min(...values).toFixed(2)+' | média '+avg.toFixed(2)+' | máximo '+Math.max(...values).toFixed(2)+' | '+values.length+' leituras')}if(!Object.keys(groups).length)lines.push('Nenhuma medição foi encontrada no InfluxDB para o período.');lines.push('','Observação: valores identificados como raw ainda dependem de calibração na bancada.','Comandos físicos não fazem parte deste relatório.');const report=lines.join('\\n');const response={...msg,payload:{relatorio:report,emailEnviado:msg.enviarEmail===true,destinatario:msg.enviarEmail?'usuario@example.com':null,geradoEm:new Date().toISOString()},headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}};if(!msg.enviarEmail)return [response,null];const email={...msg,to:'usuario@example.com',topic:'Relatório semanal — Automazoom',payload:report};delete email.req;delete email.res;return [response,email];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 970,
+    "y": 520,
+    "wires": [
+      [
+        "mobile-v3-report-response"
+      ],
+      [
+        "mobile-v3-email-link-out"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-report-response",
+    "type": "http response",
+    "z": "mobile-v3-tab",
+    "name": "Responder relatório",
+    "statusCode": "",
+    "headers": {},
+    "x": 1240,
+    "y": 500,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-email-link-out",
+    "type": "link out",
+    "z": "mobile-v3-tab",
+    "name": "Enviar pelo e-mail já configurado",
+    "mode": "link",
+    "links": [
+      "mobile-v3-email-link-in"
+    ],
+    "x": 1205,
+    "y": 550,
+    "wires": []
+  },
+  {
+    "id": "a9d10b45e9d00101",
+    "type": "http in",
+    "z": "a9d10b45e9d00100",
+    "name": "Consultar válvula virtual",
+    "url": "/api/mobile/simulacao/valvula",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 170,
+    "y": 100,
+    "wires": [
+      [
+        "a9d10b45e9d00103"
+      ]
+    ]
+  },
+  {
+    "id": "a9d10b45e9d00102",
+    "type": "http in",
+    "z": "a9d10b45e9d00100",
+    "name": "Comandar válvula virtual",
+    "url": "/api/mobile/simulacao/valvula",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 170,
+    "y": 180,
+    "wires": [
+      [
+        "a9d10b45e9d00104"
+      ]
+    ]
+  },
+  {
+    "id": "a9d10b45e9d00103",
+    "type": "function",
+    "z": "a9d10b45e9d00100",
+    "name": "Ler estado virtual",
+    "func": "const estado=flow.get('valvulaVirtual')||'fechada';msg.statusCode=200;msg.headers={'Content-Type':'application/json','Cache-Control':'no-store'};msg.payload={modo:'simulacao',estado,dispositivo:'valvula-virtual',fisico:false};return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 100,
+    "wires": [
+      [
+        "a9d10b45e9d00105"
+      ]
+    ]
+  },
+  {
+    "id": "a9d10b45e9d00104",
+    "type": "function",
+    "z": "a9d10b45e9d00100",
+    "name": "Alterar somente estado virtual",
+    "func": "const comando=msg.payload&&msg.payload.comando;if(comando!=='abrir'&&comando!=='fechar'){msg.statusCode=400;msg.payload={erro:'Comando inválido'};}else{const estado=comando==='abrir'?'aberta':'fechada';flow.set('valvulaVirtual',estado);msg.statusCode=200;msg.payload={modo:'simulacao',estado,dispositivo:'valvula-virtual',fisico:false};}msg.headers={'Content-Type':'application/json','Cache-Control':'no-store'};return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 465,
+    "y": 180,
+    "wires": [
+      [
+        "a9d10b45e9d00106"
+      ]
+    ]
+  },
+  {
+    "id": "a9d10b45e9d00105",
+    "type": "http response",
+    "z": "a9d10b45e9d00100",
+    "name": "Responder consulta",
+    "statusCode": "",
+    "headers": {},
+    "x": 730,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "a9d10b45e9d00106",
+    "type": "http response",
+    "z": "a9d10b45e9d00100",
+    "name": "Responder comando virtual",
+    "statusCode": "",
+    "headers": {},
+    "x": 750,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "c100000000000002",
+    "type": "comment",
+    "z": "c100000000000001",
+    "name": "CONFIRMAR M1000.0 LIVRE NO TIA ANTES DE HABILITAR",
+    "info": "O aplicativo escreve somente o pedido. A saída física e todos os intertravamentos permanecem no programa do CLP.",
+    "x": 370,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "c100000000000003",
+    "type": "inject",
+    "z": "c100000000000001",
+    "name": "BLOQUEAR CONTROLE AO INICIAR",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "",
+    "payload": "false",
+    "payloadType": "bool",
+    "x": 190,
+    "y": 100,
+    "wires": [
+      [
+        "c100000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000005",
+    "type": "inject",
+    "z": "c100000000000001",
+    "name": "HABILITAR CONTROLE REAL — após conferir TIA",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "0.1",
+    "topic": "",
+    "payload": "true",
+    "payloadType": "bool",
+    "x": 230,
+    "y": 160,
+    "wires": [
+      [
+        "c100000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000006",
+    "type": "inject",
+    "z": "c100000000000001",
+    "name": "BLOQUEAR CONTROLE REAL",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "0.1",
+    "topic": "",
+    "payload": "false",
+    "payloadType": "bool",
+    "x": 170,
+    "y": 220,
+    "wires": [
+      [
+        "c100000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000004",
+    "type": "function",
+    "z": "c100000000000001",
+    "name": "Guardar habilitação manual",
+    "func": "const habilitado=msg.payload===true;flow.set('controleRealHabilitado',habilitado);msg.payload={habilitado,endereco:'M1000.0',mensagem:habilitado?'Controle real habilitado manualmente':'Controle real bloqueado'};return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 720,
+    "y": 160,
+    "wires": [
+      [
+        "c100000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000007",
+    "type": "debug",
+    "z": "c100000000000001",
+    "name": "Estado da habilitação",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 980,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "c100000000000008",
+    "type": "http in",
+    "z": "c100000000000001",
+    "name": "Consultar controle M1000.0",
+    "url": "/api/mobile/controle/valvula",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 190,
+    "y": 300,
+    "wires": [
+      [
+        "c100000000000009"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000009",
+    "type": "function",
+    "z": "c100000000000001",
+    "name": "Montar estado do controle",
+    "func": "msg.statusCode=200;msg.headers={'Content-Type':'application/json','Cache-Control':'no-store'};msg.payload={modo:'clp',endereco:'M1000.0',habilitado:flow.get('controleRealHabilitado')===true,conectado:flow.get('s7ControleOnline')===true,ultimoComando:flow.get('ultimoComandoValvula'),valorLido:flow.get('valorLidoM1000')};return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 300,
+    "wires": [
+      [
+        "c100000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000010",
+    "type": "http response",
+    "z": "c100000000000001",
+    "name": "Responder estado",
+    "statusCode": "",
+    "headers": {},
+    "x": 740,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "c100000000000011",
+    "type": "http in",
+    "z": "c100000000000001",
+    "name": "Comandar M1000.0",
+    "url": "/api/mobile/controle/valvula",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 170,
+    "y": 380,
+    "wires": [
+      [
+        "c100000000000012"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000012",
+    "type": "function",
+    "z": "c100000000000001",
+    "name": "Validar e preparar escrita",
+    "func": "const resposta={...msg};resposta.headers={'Content-Type':'application/json','Cache-Control':'no-store'};const comando=msg.payload&&msg.payload.comando;if(comando!=='abrir'&&comando!=='fechar'){resposta.statusCode=400;resposta.payload={erro:'Comando inválido'};return [null,resposta];}if(flow.get('controleRealHabilitado')!==true){resposta.statusCode=423;resposta.payload={erro:'Controle real bloqueado no Node-RED'};return [null,resposta];}if(flow.get('s7ControleOnline')!==true){resposta.statusCode=503;resposta.payload={erro:'Conexão S7 do controle está offline'};return [null,resposta];}const valor=comando==='abrir';flow.set('ultimoComandoValvula',valor);const escrita={...msg,payload:valor};delete escrita.req;delete escrita.res;resposta.statusCode=200;resposta.payload={aceito:true,endereco:'M1000.0',valor,confirmacao:'pedido-enviado'};return [escrita,resposta];",
+    "outputs": 2,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 380,
+    "wires": [
+      [
+        "c100000000000013"
+      ],
+      [
+        "c100000000000014"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000013",
+    "type": "s7 out",
+    "z": "c100000000000001",
+    "endpoint": "c100000000000020",
+    "variable": "Cmd_Valvula_App",
+    "name": "Escrever Cmd_Valvula_App — M1000.0",
+    "x": 790,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "c100000000000014",
+    "type": "http response",
+    "z": "c100000000000001",
+    "name": "Responder comando",
+    "statusCode": "",
+    "headers": {},
+    "x": 740,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "c100000000000015",
+    "type": "s7 in",
+    "z": "c100000000000001",
+    "endpoint": "c100000000000020",
+    "mode": "single",
+    "variable": "Cmd_Valvula_App",
+    "diff": true,
+    "name": "Ler M1000.0 do CLP",
+    "x": 180,
+    "y": 500,
+    "wires": [
+      [
+        "c100000000000016"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000016",
+    "type": "function",
+    "z": "c100000000000001",
+    "name": "Guardar valor lido",
+    "func": "flow.set('valorLidoM1000',msg.payload===true);return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 500,
+    "wires": [
+      [
+        "c100000000000017"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000017",
+    "type": "debug",
+    "z": "c100000000000001",
+    "name": "M1000.0 lido",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 680,
+    "y": 500,
+    "wires": []
+  },
+  {
+    "id": "c100000000000018",
+    "type": "status",
+    "z": "c100000000000001",
+    "name": "Estado da conexão S7",
+    "scope": [
+      "c100000000000013",
+      "c100000000000015"
+    ],
+    "x": 180,
+    "y": 560,
+    "wires": [
+      [
+        "c100000000000019"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000019",
+    "type": "function",
+    "z": "c100000000000001",
+    "name": "Guardar conexão online/offline",
+    "func": "const texto=String(msg.status&&msg.status.text||'').toLowerCase();const online=(msg.status&&msg.status.fill==='green')||/online|connected|conectado/.test(texto);flow.set('s7ControleOnline',online);msg.payload={online,status:msg.status||null};return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 560,
+    "wires": [
+      [
+        "c100000000000021"
+      ]
+    ]
+  },
+  {
+    "id": "c100000000000021",
+    "type": "debug",
+    "z": "c100000000000001",
+    "name": "Conexão S7 do controle",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 760,
+    "y": 560,
+    "wires": []
+  },
+  {
+    "id": "b100000000000002",
+    "type": "comment",
+    "z": "b100000000000001",
+    "name": "CONFIRMAR M1000.1 LIVRE NO TIA ANTES DE HABILITAR",
+    "info": "O aplicativo envia pedido; a saída da bomba e os intertravamentos permanecem no CLP.",
+    "x": 380,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "b100000000000003",
+    "type": "inject",
+    "z": "b100000000000001",
+    "name": "BLOQUEAR BOMBA AO INICIAR",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "",
+    "payload": "false",
+    "payloadType": "bool",
+    "x": 240,
+    "y": 100,
+    "wires": [
+      [
+        "b100000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000005",
+    "type": "inject",
+    "z": "b100000000000001",
+    "name": "HABILITAR CONTROLE REAL — BOMBA",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "",
+    "topic": "",
+    "payload": "true",
+    "payloadType": "bool",
+    "x": 220,
+    "y": 160,
+    "wires": [
+      [
+        "b100000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000006",
+    "type": "inject",
+    "z": "b100000000000001",
+    "name": "BLOQUEAR CONTROLE REAL — BOMBA",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "",
+    "topic": "",
+    "payload": "false",
+    "payloadType": "bool",
+    "x": 210,
+    "y": 220,
+    "wires": [
+      [
+        "b100000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000004",
+    "type": "function",
+    "z": "b100000000000001",
+    "name": "Guardar habilitação da bomba",
+    "func": "const habilitado=msg.payload===true;flow.set('controleBombaHabilitado',habilitado);msg.payload={habilitado,endereco:'M1000.1'};return msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 160,
+    "wires": [
+      [
+        "b100000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000007",
+    "type": "debug",
+    "z": "b100000000000001",
+    "name": "Estado da bomba",
+    "active": true,
+    "complete": "payload",
+    "x": 970,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "b100000000000008",
+    "type": "http in",
+    "z": "b100000000000001",
+    "name": "Consultar bomba M1000.1",
+    "url": "/api/mobile/controle/bomba",
+    "method": "get",
+    "x": 180,
+    "y": 300,
+    "wires": [
+      [
+        "b100000000000009"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000009",
+    "type": "function",
+    "z": "b100000000000001",
+    "name": "Montar estado da bomba",
+    "func": "msg.statusCode = 200;\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"Cache-Control\": \"no-store\"\n};\n\nmsg.payload = {\n    modo: \"clp\",\n    endereco: \"M1000.1\",\n\n    habilitado:\n        flow.get(\"controleBombaHabilitado\") === true,\n\n    conectado:\n        flow.get(\"s7BombaOnline\") === true,\n\n    ultimoComando:\n        flow.get(\"ultimoComandoBomba\"),\n\n    valorLido:\n        flow.get(\"valorLidoM1001\")\n};\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 300,
+    "wires": [
+      [
+        "b100000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000010",
+    "type": "http response",
+    "z": "b100000000000001",
+    "name": "Responder estado da bomba",
+    "x": 750,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "b100000000000011",
+    "type": "http in",
+    "z": "b100000000000001",
+    "name": "Comandar M1000.1",
+    "url": "/api/mobile/controle/bomba",
+    "method": "post",
+    "x": 170,
+    "y": 380,
+    "wires": [
+      [
+        "b100000000000012"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000012",
+    "type": "function",
+    "z": "b100000000000001",
+    "name": "Validar e preparar escrita da bomba",
+    "func": "const resposta={...msg};resposta.headers={'Content-Type':'application/json','Cache-Control':'no-store'};const comando=msg.payload&&msg.payload.comando;if(comando!=='ligar'&&comando!=='desligar'){resposta.statusCode=400;resposta.payload={erro:'Comando inválido'};return [null,resposta];}if(flow.get('controleBombaHabilitado')!==true){resposta.statusCode=423;resposta.payload={erro:'Controle da bomba bloqueado no Node-RED'};return [null,resposta];}if(flow.get('s7BombaOnline')!==true){resposta.statusCode=503;resposta.payload={erro:'Conexão S7 da bomba está offline'};return [null,resposta];}const valor=comando==='ligar';flow.set('ultimoComandoBomba',valor);const escrita={...msg,payload:valor};delete escrita.req;delete escrita.res;resposta.statusCode=200;resposta.payload={aceito:true,endereco:'M1000.1',valor,confirmacao:'pedido-enviado'};return [escrita,resposta];",
+    "outputs": 2,
+    "x": 460,
+    "y": 380,
+    "wires": [
+      [
+        "b100000000000013"
+      ],
+      [
+        "b100000000000014"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000013",
+    "type": "s7 out",
+    "z": "b100000000000001",
+    "endpoint": "b100000000000020",
+    "variable": "Cmd_Bomba_App",
+    "name": "Escrever Cmd_Bomba_App — M1000.1",
+    "x": 790,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "b100000000000014",
+    "type": "http response",
+    "z": "b100000000000001",
+    "name": "Responder comando da bomba",
+    "x": 760,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "b100000000000015",
+    "type": "s7 in",
+    "z": "b100000000000001",
+    "endpoint": "b100000000000020",
+    "mode": "single",
+    "variable": "Cmd_Bomba_App",
+    "diff": true,
+    "name": "Ler M1000.1 do CLP",
+    "x": 180,
+    "y": 500,
+    "wires": [
+      [
+        "b100000000000016"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000016",
+    "type": "function",
+    "z": "b100000000000001",
+    "name": "Guardar valor lido da bomba",
+    "func": "const valorLido =\n    msg.payload === true ||\n    msg.payload === 1 ||\n    msg.payload === \"true\";\n\nflow.set(\n    \"valorLidoM1001\",\n    valorLido\n);\n\n// Se recebeu uma leitura do nó S7, a conexão está online.\nflow.set(\n    \"s7BombaOnline\",\n    true\n);\n\nflow.set(\n    \"ultimaLeituraBomba\",\n    Date.now()\n);\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 500,
+    "wires": [
+      [
+        "b100000000000017"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000017",
+    "type": "debug",
+    "z": "b100000000000001",
+    "name": "M1000.1 lido",
+    "active": true,
+    "complete": "payload",
+    "x": 690,
+    "y": 500,
+    "wires": []
+  }
+]

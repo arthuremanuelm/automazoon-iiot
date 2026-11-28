@@ -1,5 +1,38 @@
+# Automazoon: dados locais, binários e credenciais
+runtime/
+modelos/
+logs/
+backup*/
+backups/
+dados/
+!docs/
+node-red/flows_cred.json
+node-red/.flows_cred.json.backup
+**/flows_cred.json
+**/.flows_cred.json.backup
+*.gguf
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.tmp
+*.zip
+*.apk
+*.exe
+*.msi
+*.pid
+automazoon-pids.json
+conversas/
+
+# Configurações locais que devem partir de exemplos públicos
+.env
+.env.*
+!.env.example
+config.local.*
+secrets.*
+
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -65,10 +98,7 @@ web_modules/
 # Yarn Integrity file
 .yarn-integrity
 
-# dotenv environment variable files
-.env
-.env.*
-!.env.example
+# dotenv tratado na seção de configurações locais
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache

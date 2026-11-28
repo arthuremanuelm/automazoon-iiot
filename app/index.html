@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#173d55">
+  <title>Automazoom Mobile</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div><small>IIoT • SENAI</small><div class="title-line"><h1>Automazoom Mobile</h1><span class="version-badge">v3.7.1</span></div></div>
+    <button id="settingsButton" aria-label="Configurações" class="icon">⚙</button>
+  </header>
+
+  <main id="monitor" class="panel" role="tabpanel" aria-labelledby="monitorTab">
+    <div id="modeBadge" class="mode">MODO DESCONHECIDO</div>
+    <section class="connection">
+      <div><strong id="connectionLabel" role="status">Conectando…</strong><span id="serverLabel"></span></div>
+      <button id="refreshButton">Atualizar</button>
+    </section>
+    <div id="errorBanner" class="notice" role="alert" hidden><span id="errorText"></span><button id="retryButton">Tentar novamente</button></div>
+
+    <div class="metrics">
+      <section class="metric featured"><h2>Temperatura LT3023</h2><div class="reading"><strong id="temperatureValue">—</strong><span>°C</span></div><span id="temperatureState" class="badge">Sem dados</span></section>
+      <section class="metric"><h2>Nível LT3023</h2><div class="reading"><strong id="levelValue">—</strong></div><span class="muted" id="levelHint">Valor bruto</span></section>
+      <section class="metric"><h2>Pressão externa</h2><div class="reading"><strong id="externalPressureValue">—</strong><span>bar</span></div><span class="muted">DP2200 • amostra</span></section>
+      <section class="metric"><h2>Pressão principal</h2><div class="reading"><strong id="mainPressureValue">—</strong><span id="mainPressureUnit">raw</span></div><span class="muted">PN2594 • IW82</span></section>
+      <section class="metric"><h2>Nível pontual</h2><div class="reading reading-text"><strong id="pointLevelValue">—</strong></div><span class="muted">LMT100 • aproximadamente 50%</span></section>
+    </div>
+
+    <section class="status-table" aria-label="Estado da máquina">
+      <div><span>Máquina / motor</span><strong id="motorState">Desconhecido</strong></div>
+      <div><span>Emergência</span><strong id="emergencyState">Desconhecida</strong></div>
+      <div><span>Última leitura</span><strong id="lastUpdate">Sem leitura</strong></div>
+      <p id="levelAge" class="muted"></p>
+    </section>
+
+    <details class="services"><summary>Serviços da plataforma</summary><dl id="serviceList"></dl></details>
+    <p class="footnote">Leituras brutas permanecem identificadas até a calibração na bancada.</p>
+  </main>
+
+  <main id="synoptic" class="panel" role="tabpanel" aria-labelledby="synopticTab" hidden>
+    <div class="section-heading"><div><small>PROCESSO</small><h2>Sinótico da bancada</h2></div><span id="synopticStatus" class="badge">Sem dados</span></div>
+    <section class="process" aria-label="Representação animada do processo Automazoon">
+      <div class="inlet-pipe pipe"><span>Entrada</span></div>
+      <div id="processValve" class="valve" aria-label="Válvula sem integração"><span>V</span></div>
+      <div id="processPump" class="pump" aria-label="Estado da bomba desconhecido"><span>⚙</span><small>Bomba</small></div>
+      <div class="tank-wrap">
+        <div class="tank-label">Tanque Automazoon</div>
+        <div class="tank">
+          <div id="tankWater" class="water"><div class="wave"></div></div>
+          <div id="pointSensor" class="point-sensor" title="LMT100 — detecção pontual em 50%"></div>
+          <div class="level-mark mark-75">75%</div><div class="level-mark mark-50">50%</div><div class="level-mark mark-25">25%</div>
+        </div>
+        <div class="sensor-tag temp-tag">LT3023 <strong id="synopticTemperature">— °C</strong></div>
+        <div class="sensor-tag level-tag">Nível <strong id="synopticLevel">—</strong></div>
+      </div>
+      <div class="outlet-pipe pipe"><span>Saída</span></div>
+      <div class="gauge external-gauge"><small>DP2200</small><strong id="synopticExternalPressure">— bar</strong></div>
+      <div class="gauge main-gauge"><small>PN2594</small><strong id="synopticMainPressure">— raw</strong></div>
+    </section>
+    <div class="legend"><span><i class="dot active"></i>Ativo/detectado</span><span><i class="dot"></i>Sem confirmação</span><span><i class="dot alert"></i>Alerta</span></div>
+    <p class="footnote">O nível é convertido proporcionalmente da faixa bruta 0–27648. Leituras acima dessa faixa são exibidas como 0%; o LMT100 indica apenas a passagem pelo ponto de 50%.</p>
+  </main>
+
+  <main id="control" class="panel" role="tabpanel" aria-labelledby="controlTab" hidden>
+    <div class="section-heading"><div><small>OPERAÇÃO</small><h2>Controle da bancada</h2></div><span class="badge">CLP</span></div>
+    <div class="control-indicators" aria-label="Pedidos de comando no CLP">
+      <section class="control-indicator"><small>Bomba · M1000.1</small><strong id="realPumpState">Consultando…</strong></section>
+      <section class="control-indicator"><small>Válvula · M1000.0</small><strong id="realValveState">Consultando…</strong></section>
+    </div>
+    <section class="control-card"><h3>Bomba do CLP</h3><div class="control-grid"><button id="startRealPump" disabled>Ligar</button><button id="stopRealPump" disabled>Desligar</button></div><p id="realPumpNotice" role="status"></p></section>
+    <section class="control-card"><h3>Válvula do CLP</h3><div class="control-grid"><button id="openRealValve" disabled>Abrir</button><button id="closeRealValve" disabled>Fechar</button></div><p id="realValveNotice" role="status"></p></section>
+  </main>
+
+  <main id="assistant" class="panel assistant-panel" role="tabpanel" aria-labelledby="assistantTab" hidden>
+    <section class="report-card">
+      <div><small>RELATÓRIO</small><h2>Resumo semanal</h2></div>
+      <div class="report-actions"><button id="generateReport">Gerar</button><button id="emailReport">Enviar por e-mail</button></div>
+      <pre id="reportOutput" hidden></pre>
+      <span id="reportStatus" class="muted"></span>
+    </section>
+    <div class="suggestions" aria-label="Perguntas sugeridas"><button data-question="Explique como funciona o projeto Automazoon.">Explicar projeto</button><button data-question="Analise as leituras atuais.">Analisar leituras</button><button data-question="Qual é o estado dos serviços?">Ver serviços</button></div>
+    <div id="chatMessages" class="messages" role="log" aria-live="polite"></div>
+    <div id="chatNotice" class="chat-notice" role="status"></div>
+    <button id="chatRetry" hidden>Tentar envio novamente</button>
+    <form id="questionForm" class="composer"><button type="button" id="micButton" class="icon" aria-label="Transcrever voz">🎙</button><label class="sr-only" for="questionInput">Mensagem</label><textarea id="questionInput" rows="1" maxlength="2000" placeholder="Pergunte sobre a bancada…"></textarea><button id="sendButton" type="submit">Enviar</button></form>
+  </main>
+
+  <nav role="tablist" aria-label="Áreas do aplicativo">
+    <button id="monitorTab" role="tab" aria-selected="true"><span>▦</span>Monitor</button>
+    <button id="synopticTab" role="tab" aria-selected="false"><span>◫</span>Sinótico</button>
+    <button id="controlTab" role="tab" aria-selected="false"><span>◉</span>Controle</button>
+    <button id="assistantTab" role="tab" aria-selected="false"><span>✦</span>IA</button>
+  </nav>
+</div>
+
+<dialog id="settingsDialog"><form id="settingsForm"><h2>Configurações</h2><label for="serverInput">Endereço do servidor</label><input id="serverInput" type="url" required placeholder="https://seu-dominio-seguro.example"><p class="muted">Aceita IP local por HTTP ou endereço externo seguro por HTTPS. Não exponha comandos físicos sem autenticação.</p><label for="themeInput">Aparência</label><select id="themeInput"><option value="light">Clara</option><option value="dark">Escura</option><option value="system">Do aparelho</option></select><p id="settingsError" role="alert"></p><div class="actions"><button type="button" id="closeSettings">Cancelar</button><button type="submit">Salvar</button></div></form></dialog>
+</body>
+</html>

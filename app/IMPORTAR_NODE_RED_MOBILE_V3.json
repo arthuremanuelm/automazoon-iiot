@@ -1,0 +1,462 @@
+[
+  {
+    "id": "mobile-v3-tab",
+    "type": "tab",
+    "label": "API Automazoon Mobile v3",
+    "disabled": false,
+    "info": "Complemento somente leitura para o aplicativo Mobile v3. Recebe os tópicos dos sensores, fornece o estado consolidado e gera relatório semanal. Não contém comandos físicos.",
+    "env": []
+  },
+  {
+    "id": "mobile-v3-comment",
+    "type": "comment",
+    "z": "mobile-v3-tab",
+    "name": "SOMENTE LEITURA — IW68, IW72, IW77, IW82 e IW85",
+    "info": "IW68 nível LT3023; IW72 temperatura LT3023; IW77 pressão externa DP2200; IW82 pressão principal PN2594; IW85 nível pontual LMT100.",
+    "x": 340,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-temp-in",
+    "type": "mqtt in",
+    "z": "mobile-v3-tab",
+    "name": "LT3023 — temperatura IW72",
+    "topic": "automazoon/clp/temperatura/lt3023",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 100,
+    "wires": [
+      [
+        "mobile-v3-temp-store"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-temp-store",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Guardar temperatura LT3023",
+    "func": "const v=Number(msg.payload);if(msg.payload===null||msg.payload===''||!Number.isFinite(v))return null;const now=Date.now();global.set('automazoon_temperatura',v);global.set('automazoon_temperatura_atualizada',now);global.set('automazoon_modo','real');msg.payload=[{valor:v},{sensor:'LT3023',endereco:'IW72',origem:'real',unidade:'celsius'}];return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 100,
+    "wires": [
+      [
+        "mobile-v3-temp-influx"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-temp-influx",
+    "type": "influxdb out",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Gravar temperatura LT3023",
+    "measurement": "temperatura_lt3023",
+    "precision": "",
+    "retentionPolicy": "",
+    "bucket": "automazoon_teste",
+    "x": 760,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-level-in",
+    "type": "mqtt in",
+    "z": "mobile-v3-tab",
+    "name": "LT3023 — nível IW68",
+    "topic": "automazoon/clp/nivel/lt3023/raw",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 160,
+    "wires": [
+      [
+        "mobile-v3-level-store"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-level-store",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Guardar nível LT3023",
+    "func": "const v=Number(msg.payload);if(msg.payload===null||msg.payload===''||!Number.isFinite(v))return null;const now=Date.now();global.set('automazoon_nivel',v);global.set('automazoon_nivel_recebido',true);global.set('automazoon_nivel_atualizado',now);global.set('automazoon_modo','real');msg.payload=[{valor:v},{sensor:'LT3023',endereco:'IW68',origem:'real',unidade:'raw'}];return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 460,
+    "y": 160,
+    "wires": [
+      [
+        "mobile-v3-level-influx"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-level-influx",
+    "type": "influxdb out",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Gravar nível LT3023",
+    "measurement": "nivel_lt3023_raw",
+    "precision": "",
+    "retentionPolicy": "",
+    "bucket": "automazoon_teste",
+    "x": 750,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-dp-in",
+    "type": "mqtt in",
+    "z": "mobile-v3-tab",
+    "name": "DP2200 — pressão IW77",
+    "topic": "automazoon/clp/pressao/dp2200",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 220,
+    "wires": [
+      [
+        "mobile-v3-dp-store"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-dp-store",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Guardar pressão externa",
+    "func": "const v=Number(msg.payload);if(msg.payload===null||msg.payload===''||!Number.isFinite(v))return null;global.set('automazoon_pressao_externa',v);global.set('automazoon_pressao_externa_atualizada',Date.now());msg.payload=[{valor:v},{sensor:'DP2200',endereco:'IW77',origem:'amostra',unidade:'bar'}];return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 220,
+    "wires": [
+      [
+        "mobile-v3-dp-influx"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-dp-influx",
+    "type": "influxdb out",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Gravar pressão externa",
+    "measurement": "pressao_externa",
+    "precision": "",
+    "retentionPolicy": "",
+    "bucket": "automazoon_teste",
+    "x": 750,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-pn-in",
+    "type": "mqtt in",
+    "z": "mobile-v3-tab",
+    "name": "PN2594 — pressão principal IW82",
+    "topic": "automazoon/clp/pressao/pn2594/raw",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 200,
+    "y": 280,
+    "wires": [
+      [
+        "mobile-v3-pn-store"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-pn-store",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Guardar pressão principal RAW",
+    "func": "const v=Number(msg.payload);if(msg.payload===null||msg.payload===''||!Number.isFinite(v))return null;global.set('automazoon_pressao_principal_raw',v);global.set('automazoon_pressao_principal_atualizada',Date.now());msg.payload=[{valor:v},{sensor:'PN2594',endereco:'IW82',origem:'real',unidade:'raw'}];return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 490,
+    "y": 280,
+    "wires": [
+      [
+        "mobile-v3-pn-influx"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-pn-influx",
+    "type": "influxdb out",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Gravar PN2594 RAW",
+    "measurement": "pressao_principal_raw",
+    "precision": "",
+    "retentionPolicy": "",
+    "bucket": "automazoon_teste",
+    "x": 750,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-lmt-in",
+    "type": "mqtt in",
+    "z": "mobile-v3-tab",
+    "name": "LMT100 — nível pontual IW85",
+    "topic": "automazoon/clp/nivel/lmt100/raw",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "60a8c8d788855e44",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 340,
+    "wires": [
+      [
+        "mobile-v3-lmt-store"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-lmt-store",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Guardar LMT100 como digital",
+    "func": "const v=Number(msg.payload);if(msg.payload===null||msg.payload===''||!Number.isFinite(v))return null;const detectado=v>5;global.set('automazoon_nivel_pontual_raw',v);global.set('automazoon_nivel_pontual_detectado',detectado);global.set('automazoon_nivel_pontual_atualizado',Date.now());msg.payload=[{valor:v,detectado:detectado?1:0},{sensor:'LMT100',endereco:'IW85',origem:'real',unidade:'raw'}];return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 480,
+    "y": 340,
+    "wires": [
+      [
+        "mobile-v3-lmt-influx"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-lmt-influx",
+    "type": "influxdb out",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Gravar LMT100 RAW",
+    "measurement": "nivel_pontual_raw",
+    "precision": "",
+    "retentionPolicy": "",
+    "bucket": "automazoon_teste",
+    "x": 750,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-state-http",
+    "type": "http in",
+    "z": "mobile-v3-tab",
+    "name": "Mobile v3 — consultar estado",
+    "url": "/api/mobile/v3/estado",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 190,
+    "y": 430,
+    "wires": [
+      [
+        "mobile-v3-state-function"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-state-function",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Montar estado Mobile v3",
+    "func": "const finite=v=>Number.isFinite(Number(v));const iso=v=>Number.isFinite(v)?new Date(v).toISOString():null;const classify=value=>{const t=Number(value);if(!Number.isFinite(t))return 'Sem dados';if(t<22)return 'Extremamente baixa';if(t<=35)return 'Normal';if(t<=40)return 'Elevada';if(t<=45)return 'Alerta';return 'Perigo'};const temperatura=global.get('automazoon_temperatura');const nivel=global.get('automazoon_nivel');const tt=global.get('automazoon_temperatura_atualizada');const nt=global.get('automazoon_nivel_atualizado');const pe=global.get('automazoon_pressao_externa');const pet=global.get('automazoon_pressao_externa_atualizada');const pp=global.get('automazoon_pressao_principal_raw');const ppt=global.get('automazoon_pressao_principal_atualizada');const lp=global.get('automazoon_nivel_pontual_raw');const lpd=global.get('automazoon_nivel_pontual_detectado');const lpt=global.get('automazoon_nivel_pontual_atualizado');const times=[tt,nt,pet,ppt,lpt].filter(Number.isFinite);msg.headers={'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':'*','Cache-Control':'no-store'};msg.payload={online:true,modo:global.get('automazoon_modo')||'desconhecido',temperatura:finite(temperatura)?Number(temperatura):null,nivelBruto:finite(nivel)?Number(nivel):null,pressaoExterna:finite(pe)?Number(pe):null,pressaoPrincipalBruta:finite(pp)?Number(pp):null,pressaoPrincipalUnidade:'raw',nivelPontualBruto:finite(lp)?Number(lp):null,nivelPontualDetectado:typeof lpd==='boolean'?lpd:null,nivelPercentual:null,estadoTemperatura:classify(temperatura),temperaturaAtualizadaEm:iso(tt),nivelAtualizadoEm:iso(nt),pressaoAtualizadaEm:iso(Math.max(pet||0,ppt||0)||NaN),nivelPontualAtualizadoEm:iso(lpt),atualizadoEm:times.length?iso(Math.max(...times)):null,motor:{estado:global.get('automazoon_modo')==='simulacao'?'simulado — sem atuação física':'desconhecido',comandoPendente:false},emergencia:{acionada:null,estado:'desconhecida',somenteLeitura:true},controle:{disponivel:false,motivo:'Endereços do CLP ainda não confirmados'},historico:global.get('automazoon_historico')||[]};return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 430,
+    "wires": [
+      [
+        "mobile-v3-state-response"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-state-response",
+    "type": "http response",
+    "z": "mobile-v3-tab",
+    "name": "Responder estado Mobile v3",
+    "statusCode": "",
+    "headers": {},
+    "x": 750,
+    "y": 430,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-report-http",
+    "type": "http in",
+    "z": "mobile-v3-tab",
+    "name": "Mobile v3 — relatório semanal",
+    "url": "/api/mobile/relatorio/semanal",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 190,
+    "y": 520,
+    "wires": [
+      [
+        "mobile-v3-report-prepare"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-report-prepare",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Preparar relatório",
+    "func": "msg.enviarEmail=msg.payload?.enviarEmail===true;msg.payload={};return msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 520,
+    "wires": [
+      [
+        "mobile-v3-report-query"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-report-query",
+    "type": "influxdb in",
+    "z": "mobile-v3-tab",
+    "influxdb": "26accc5986a1b9e3",
+    "name": "Consultar últimos sete dias",
+    "query": "from(bucket: \"automazoon_teste\") |> range(start: -7d) |> filter(fn: (r) => (r._measurement == \"temperatura_lt3023\" or r._measurement == \"temperatura_simulada\" or r._measurement == \"nivel_lt3023_raw\" or r._measurement == \"nivel_raw\" or r._measurement == \"pressao_externa\" or r._measurement == \"pressao\" or r._measurement == \"pressao_principal_raw\" or r._measurement == \"nivel_pontual_raw\") and (r._field == \"valor\" or r._field == \"bruto\")) |> group() |> sort(columns: [\"_time\"], desc: false) |> limit(n: 5000)",
+    "rawOutput": false,
+    "precision": "",
+    "retentionPolicy": "",
+    "org": "automacao",
+    "x": 700,
+    "y": 520,
+    "wires": [
+      [
+        "mobile-v3-report-result"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-report-result",
+    "type": "function",
+    "z": "mobile-v3-tab",
+    "name": "Gerar texto e opcionalmente e-mail",
+    "func": "const rows=Array.isArray(msg.payload)?msg.payload:[];const labels={temperatura_lt3023:'Temperatura LT3023 (°C)',temperatura_simulada:'Temperatura simulada (°C)',nivel_lt3023_raw:'Nível LT3023 (raw)',nivel_raw:'Nível legado (raw)',pressao_externa:'Pressão externa DP2200 (bar)',pressao:'Pressão externa (bar)',pressao_principal_raw:'Pressão principal PN2594 (raw)',nivel_pontual_raw:'Nível pontual LMT100 (raw)'};const groups={};for(const row of rows){const n=Number(row._value);if(!Number.isFinite(n))continue;const key=row._measurement||'outros';(groups[key]??=[]).push(n)}const lines=['RELATÓRIO SEMANAL — AUTOMAZOOM','Período: últimos 7 dias','Gerado em: '+new Date().toLocaleString('pt-BR'),''];for(const [key,values] of Object.entries(groups)){const avg=values.reduce((a,b)=>a+b,0)/values.length;lines.push((labels[key]||key)+': mínimo '+Math.min(...values).toFixed(2)+' | média '+avg.toFixed(2)+' | máximo '+Math.max(...values).toFixed(2)+' | '+values.length+' leituras')}if(!Object.keys(groups).length)lines.push('Nenhuma medição foi encontrada no InfluxDB para o período.');lines.push('','Observação: valores identificados como raw ainda dependem de calibração na bancada.','Comandos físicos não fazem parte deste relatório.');const report=lines.join('\\n');const response={...msg,payload:{relatorio:report,emailEnviado:msg.enviarEmail===true,destinatario:msg.enviarEmail?'usuario@example.com':null,geradoEm:new Date().toISOString()},headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}};if(!msg.enviarEmail)return [response,null];const email={...msg,to:'usuario@example.com',topic:'Relatório semanal — Automazoom',payload:report};delete email.req;delete email.res;return [response,email];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 970,
+    "y": 520,
+    "wires": [
+      [
+        "mobile-v3-report-response"
+      ],
+      [
+        "mobile-v3-email-link-out"
+      ]
+    ]
+  },
+  {
+    "id": "mobile-v3-report-response",
+    "type": "http response",
+    "z": "mobile-v3-tab",
+    "name": "Responder relatório",
+    "statusCode": "",
+    "headers": {},
+    "x": 1240,
+    "y": 500,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-email-link-out",
+    "type": "link out",
+    "z": "mobile-v3-tab",
+    "name": "Enviar pelo e-mail já configurado",
+    "mode": "link",
+    "links": [
+      "mobile-v3-email-link-in"
+    ],
+    "x": 1205,
+    "y": 550,
+    "wires": []
+  },
+  {
+    "id": "mobile-v3-email-link-in",
+    "type": "link in",
+    "z": "02b48377da6e048b",
+    "name": "Relatório semanal Mobile v3",
+    "links": [
+      "mobile-v3-email-link-out"
+    ],
+    "x": 905,
+    "y": 220,
+    "wires": [
+      [
+        "ed75c9218cb2d339"
+      ]
+    ]
+  }
+]

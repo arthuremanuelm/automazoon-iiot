@@ -1,0 +1,14 @@
+﻿{
+    "CriadoEm":  "2026-11-14T17:44:16.1054212-03:00",
+    "ComputadorOrigem":  "AMBIENTE_LOCAL",
+    "UsuarioOrigem":  "USUARIO_LOCAL",
+    "NodeVersion":  "v26.13.0",
+    "NodeRedVersion":  [
+                           "Node-RED v5.0.9",
+                           "Node.js v26.13.0",
+                           "Windows_NT 10.0.19044 x64 LE"
+                       ],
+    "InfluxVersion":  "InfluxDB v2.10.0 (git: 01c64e96a8) build_date: 2026-10-15T19:14:02Z",
+    "Modelo":  "Qwen3.5-4B-Q4_K_M.gguf",
+    "Dashboard":  "http://127.0.0.1:3000/d/ad7srfw/treino-automazoon"
+}
