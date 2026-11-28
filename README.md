@@ -119,3 +119,9 @@ Repositório mantido por **Arthur Emanuel Martins**. Projeto desenvolvido em con
 
 ![Assistente de IA](screenshots/app-ia.png)
 
+
+## Dashboard Grafana
+
+O dashboard exportado pode ser encontrado aqui:
+
+[Baixar dashboard do Grafana](grafana/dashboard-automazoon.json)
