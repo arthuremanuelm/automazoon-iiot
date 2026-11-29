@@ -120,8 +120,25 @@ Repositório mantido por **Arthur Emanuel Martins**. Projeto desenvolvido em con
 ![Assistente de IA](screenshots/app-ia.png)
 
 
+
 ## Dashboard Grafana
 
 O dashboard exportado pode ser encontrado aqui:
 
 [Baixar dashboard do Grafana](grafana/dashboard-automazoon.json)
+
+
+
+## Equipe
+
+### Arthur Emanuel Martins
+Desenvolvimento e integração da plataforma Automazoon IIoT, incluindo Node-RED, MQTT, InfluxDB, Grafana, aplicativo mobile, documentação, testes e organização do projeto.
+
+### Vinicius
+Programação do CLP Siemens S7-1200 em Ladder, configuração do TIA Portal, integração com o inversor de frequência, escalonamento dos dados dos sensores e apoio na automação do processo.
+
+### Matheus
+Auxílio no desenvolvimento, testes, integração e validação das funcionalidades desenvolvidas por Arthur.
+
+### Kaio
+Auxílio na programação, testes e validação das funcionalidades desenvolvidas por Vinicius.
