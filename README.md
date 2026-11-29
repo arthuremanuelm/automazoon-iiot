@@ -52,7 +52,7 @@ flowchart LR
 | LT3023 | Temperatura | `IW72` |
 | DP2200 | Pressão externa | `IW77` |
 | PN2594 | Pressão principal bruta | `IW82` |
-| LMT100 | Nível pontual | `IW68`* |
+| LMT100 | Nível pontual | `IW68` |
 | Válvula | Pedido do aplicativo | `M1000.0` |
 | Bomba | Pedido do aplicativo | `M1000.1` |
 
